@@ -1,0 +1,231 @@
+:root {
+  /* Typography Foundations */
+  --font-family-heading: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-family-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-family-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --font-size-xs: 12px;
+  --font-size-sm: 13px;
+  --font-size-md: 14px;
+  --font-size-lg: 15px;
+  --font-size-base: 16.5px;
+  --font-weight-base: 400;
+  --font-line-height-base: 1.62;
+
+  /* Light & Dark Raw Workshop Palette */
+  --palette-canvas-light: #f8f7f4;
+  --palette-canvas-dark: #111113;
+  --palette-raised-light: #ffffff;
+  --palette-raised-dark: #18181b;
+  --palette-hover-light: #efece6;
+  --palette-hover-dark: #222226;
+  --palette-active-light: #e6e2da;
+  --palette-active-dark: #2a2a30;
+
+  --palette-ink-light: #18181b;
+  --palette-ink-dark: #f8f7f4;
+  --palette-ink-secondary-light: #3f3f46;
+  --palette-ink-secondary-dark: #d4d0c8;
+  --palette-ink-muted-light: #52525b;
+  --palette-ink-muted-dark: #a1a1aa;
+
+  --palette-accent-fill-light: #c2410c;
+  --palette-accent-fill-dark: #f97316;
+  --palette-accent-hover-light: #9a3412;
+  --palette-accent-hover-dark: #fb923c;
+  --palette-accent-text-light: #c2410c;
+  --palette-accent-text-dark: #fb923c;
+  --palette-accent-on-light: #ffffff;
+  --palette-accent-on-dark: #111113;
+  --palette-accent-ring-light: #ea580c;
+  --palette-accent-ring-dark: #fb923c;
+
+  --palette-border-subtle-light: #d4d0c8;
+  --palette-border-subtle-dark: #64646e;
+  --palette-border-control-light: #52525b;
+  --palette-border-control-dark: #71717a;
+
+  --palette-error-ink-light: #b91c1c;
+  --palette-error-ink-dark: #fca5a5;
+  --palette-error-bg-light: #fef2f2;
+  --palette-error-bg-dark: #2c1215;
+  --palette-success-ink-light: #15803d;
+  --palette-success-ink-dark: #86efac;
+  --palette-success-bg-light: #f0fdf4;
+  --palette-success-bg-dark: #0f291a;
+
+  --palette-backdrop-light: rgba(24, 24, 27, 0.72);
+  --palette-backdrop-dark: rgba(0, 0, 0, 0.78);
+  --palette-scroll-track-light: #efece6;
+  --palette-scroll-track-dark: #18181b;
+  --palette-scroll-thumb-light: #71717a;
+  --palette-scroll-thumb-dark: #71717a;
+
+  /* Spacing Foundations */
+  --space-1: 2px;
+  --space-2: 4px;
+  --space-3: 6px;
+  --space-4: 8px;
+  --space-5: 12px;
+  --space-6: 16px;
+  --space-7: 24px;
+  --space-8: 32px;
+  --space-9: 48px;
+  --space-10: 72px;
+
+  /* Radius & Motion Foundations */
+  --radius-xs: 3px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --motion-duration-instant: 150ms;
+  --motion-duration-fast: 200ms;
+  --motion-duration-normal: 250ms;
+
+  /* Semantic Sizing & Typography */
+  --semantic-border-width-thin: 1px;
+  --semantic-border-width-focus: 2px;
+  --semantic-type-h1: clamp(32px, 4.4vw, 52px);
+  --semantic-type-h2: clamp(24px, 2.6vw, 34px);
+  --semantic-type-h3: 20px;
+  --semantic-size-target-min: 24px;
+  --semantic-size-target-compact: 36px;
+  --semantic-size-target-touch: 44px;
+  --semantic-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+
+  /* Default Color Scheme: Dark Mode */
+  color-scheme: dark;
+
+  --semantic-surface-canvas: var(--palette-canvas-dark);
+  --semantic-surface-raised: var(--palette-raised-dark);
+  --semantic-surface-hover: var(--palette-hover-dark);
+  --semantic-surface-active: var(--palette-active-dark);
+  --semantic-surface-accent: var(--palette-accent-fill-dark);
+  --semantic-surface-accent-hover: var(--palette-accent-hover-dark);
+  --semantic-surface-contrast: var(--palette-ink-dark);
+  --semantic-surface-contrast-hover: var(--palette-ink-secondary-dark);
+  --semantic-surface-backdrop: var(--palette-backdrop-dark);
+  --semantic-surface-error: var(--palette-error-bg-dark);
+  --semantic-surface-success: var(--palette-success-bg-dark);
+
+  --semantic-text-primary: var(--palette-ink-dark);
+  --semantic-text-secondary: var(--palette-ink-secondary-dark);
+  --semantic-text-muted: var(--palette-ink-muted-dark);
+  --semantic-text-accent: var(--palette-accent-text-dark);
+  --semantic-text-on-accent: var(--palette-accent-on-dark);
+  --semantic-text-on-contrast: var(--palette-canvas-dark);
+  --semantic-text-disabled: var(--palette-ink-muted-dark);
+  --semantic-text-error: var(--palette-error-ink-dark);
+  --semantic-text-success: var(--palette-success-ink-dark);
+
+  --semantic-border-subtle: var(--palette-border-subtle-dark);
+  --semantic-border-control: var(--palette-border-control-dark);
+  --semantic-border-strong: var(--palette-ink-dark);
+  --semantic-border-accent: var(--palette-accent-ring-dark);
+  --semantic-border-error: var(--palette-error-ink-dark);
+  --semantic-border-success: var(--palette-success-ink-dark);
+  --semantic-focus-ring: var(--palette-accent-ring-dark);
+
+  --semantic-scrollbar-track: var(--palette-scroll-track-dark);
+  --semantic-scrollbar-thumb: var(--palette-scroll-thumb-dark);
+  accent-color: var(--semantic-surface-accent);
+  scrollbar-color: var(--semantic-scrollbar-thumb) var(--semantic-scrollbar-track);
+}
+
+/* Explicit Light Mode Override via <meta name="color-scheme"> or [data-theme] */
+:root:has(> head > meta[name="color-scheme"][content="light"]),
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --semantic-surface-canvas: var(--palette-canvas-light);
+  --semantic-surface-raised: var(--palette-raised-light);
+  --semantic-surface-hover: var(--palette-hover-light);
+  --semantic-surface-active: var(--palette-active-light);
+  --semantic-surface-accent: var(--palette-accent-fill-light);
+  --semantic-surface-accent-hover: var(--palette-accent-hover-light);
+  --semantic-surface-contrast: var(--palette-ink-light);
+  --semantic-surface-contrast-hover: var(--palette-ink-secondary-light);
+  --semantic-surface-backdrop: var(--palette-backdrop-light);
+  --semantic-surface-error: var(--palette-error-bg-light);
+  --semantic-surface-success: var(--palette-success-bg-light);
+
+  --semantic-text-primary: var(--palette-ink-light);
+  --semantic-text-secondary: var(--palette-ink-secondary-light);
+  --semantic-text-muted: var(--palette-ink-muted-light);
+  --semantic-text-accent: var(--palette-accent-text-light);
+  --semantic-text-on-accent: var(--palette-accent-on-light);
+  --semantic-text-on-contrast: var(--palette-canvas-light);
+  --semantic-text-disabled: var(--palette-ink-muted-light);
+  --semantic-text-error: var(--palette-error-ink-light);
+  --semantic-text-success: var(--palette-success-ink-light);
+
+  --semantic-border-subtle: var(--palette-border-subtle-light);
+  --semantic-border-control: var(--palette-border-control-light);
+  --semantic-border-strong: var(--palette-ink-light);
+  --semantic-border-accent: var(--palette-accent-ring-light);
+  --semantic-border-error: var(--palette-error-ink-light);
+  --semantic-border-success: var(--palette-success-ink-light);
+  --semantic-focus-ring: var(--palette-accent-ring-light);
+
+  --semantic-scrollbar-track: var(--palette-scroll-track-light);
+  --semantic-scrollbar-thumb: var(--palette-scroll-thumb-light);
+}
+
+@supports (color: light-dark(white, black)) {
+  :root {
+    --semantic-surface-canvas: light-dark(var(--palette-canvas-light), var(--palette-canvas-dark));
+    --semantic-surface-raised: light-dark(var(--palette-raised-light), var(--palette-raised-dark));
+    --semantic-surface-hover: light-dark(var(--palette-hover-light), var(--palette-hover-dark));
+    --semantic-surface-active: light-dark(var(--palette-active-light), var(--palette-active-dark));
+    --semantic-surface-accent: light-dark(var(--palette-accent-fill-light), var(--palette-accent-fill-dark));
+    --semantic-surface-accent-hover: light-dark(var(--palette-accent-hover-light), var(--palette-accent-hover-dark));
+    --semantic-surface-contrast: light-dark(var(--palette-ink-light), var(--palette-ink-dark));
+    --semantic-surface-contrast-hover: light-dark(var(--palette-ink-secondary-light), var(--palette-ink-secondary-dark));
+    --semantic-surface-backdrop: light-dark(var(--palette-backdrop-light), var(--palette-backdrop-dark));
+    --semantic-surface-error: light-dark(var(--palette-error-bg-light), var(--palette-error-bg-dark));
+    --semantic-surface-success: light-dark(var(--palette-success-bg-light), var(--palette-success-bg-dark));
+
+    --semantic-text-primary: light-dark(var(--palette-ink-light), var(--palette-ink-dark));
+    --semantic-text-secondary: light-dark(var(--palette-ink-secondary-light), var(--palette-ink-secondary-dark));
+    --semantic-text-muted: light-dark(var(--palette-ink-muted-light), var(--palette-ink-muted-dark));
+    --semantic-text-accent: light-dark(var(--palette-accent-text-light), var(--palette-accent-text-dark));
+    --semantic-text-on-accent: light-dark(var(--palette-accent-on-light), var(--palette-accent-on-dark));
+    --semantic-text-on-contrast: light-dark(var(--palette-canvas-light), var(--palette-canvas-dark));
+    --semantic-text-disabled: light-dark(var(--palette-ink-muted-light), var(--palette-ink-muted-dark));
+    --semantic-text-error: light-dark(var(--palette-error-ink-light), var(--palette-error-ink-dark));
+    --semantic-text-success: light-dark(var(--palette-success-ink-light), var(--palette-success-ink-dark));
+
+    --semantic-border-subtle: light-dark(var(--palette-border-subtle-light), var(--palette-border-subtle-dark));
+    --semantic-border-control: light-dark(var(--palette-border-control-light), var(--palette-border-control-dark));
+    --semantic-border-strong: light-dark(var(--palette-ink-light), var(--palette-ink-dark));
+    --semantic-border-accent: light-dark(var(--palette-accent-ring-light), var(--palette-accent-ring-dark));
+    --semantic-border-error: light-dark(var(--palette-error-ink-light), var(--palette-error-ink-dark));
+    --semantic-border-success: light-dark(var(--palette-success-ink-light), var(--palette-success-ink-dark));
+    --semantic-focus-ring: light-dark(var(--palette-accent-ring-light), var(--palette-accent-ring-dark));
+
+    --semantic-scrollbar-track: light-dark(var(--palette-scroll-track-light), var(--palette-scroll-track-dark));
+    --semantic-scrollbar-thumb: light-dark(var(--palette-scroll-thumb-light), var(--palette-scroll-thumb-dark));
+  }
+}
+
+@supports not (scrollbar-color: auto) {
+  :root::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+  }
+
+  :root::-webkit-scrollbar-thumb {
+    background: var(--semantic-scrollbar-thumb);
+  }
+
+  :root::-webkit-scrollbar-track {
+    background: var(--semantic-scrollbar-track);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-duration-instant: 0ms;
+    --motion-duration-fast: 0ms;
+    --motion-duration-normal: 0ms;
+  }
+}
