@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us | Beej 3D</title>
+  <meta name="description" content="Contact Beej 3D owner Ritvik Agarwal on WhatsApp (+91 63649 59555) or email (beej3d@gmail.com) to discuss your custom 3D print or design.">
+  <link rel="icon" type="image/png" href="./src/assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap">
+  <link rel="stylesheet" href="./src/styles/main.css">
+</head>
+<body>
+  <a href="#main-heading" class="skip-link visually-hidden">Skip to main content</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner" id="header-inner">
+      <a class="site-logo" href="./index.html" aria-label="Beej 3D Home">
+        <img src="./src/assets/beej3d-mark.png" alt="" width="38" height="38" class="site-logo__mark">
+        <span>Beej <span class="logo-3">3</span><span class="logo-d">D</span></span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <button
+          class="menu-button"
+          type="button"
+          id="menu-button"
+          popovertarget="site-menu"
+          popovertargetaction="toggle"
+          aria-controls="site-menu"
+          aria-expanded="false"
+        >
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+          <span>Menu</span>
+        </button>
+
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a class="nav-link" href="./index.html">Home</a></li>
+          <li><a class="nav-link" href="./about.html">About Us</a></li>
+          <li><a class="nav-link" href="./services.html">Services</a></li>
+          <li><a class="nav-link" href="./contact.html" aria-current="page">Contact Us</a></li>
+          <li class="nav-cta-item"><a class="btn btn--primary btn--sm" href="./contact.html#quote">Get a Quote</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-banner" aria-labelledby="main-heading">
+      <div class="container">
+        <p class="eyebrow">Contact Us</p>
+        <h1 id="main-heading" tabindex="-1">Get in Touch with Beej 3D</h1>
+        <p>
+          Have an idea, sketch, or 3D file ready? Reach owner <strong>Ritvik Agarwal</strong> directly on WhatsApp or email for a quick quote.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" id="quote" aria-labelledby="contact-heading">
+      <div class="container contact-grid">
+        <div class="panel">
+          <div>
+            <p class="eyebrow">Direct Contact</p>
+            <h2 class="section-title" id="contact-heading">Owner &amp; Contact Info</h2>
+            <p class="section-lead">
+              Once your prints are finished, we share photos and coordinate handover directly via WhatsApp or email.
+            </p>
+          </div>
+
+          <ul class="contact-list">
+            <li class="contact-item">
+              <div>
+                <div class="contact-item__label">Owner</div>
+                <strong>Ritvik Agarwal</strong>
+              </div>
+              <span class="field__hint">Beej 3D</span>
+            </li>
+
+            <li class="contact-item">
+              <div>
+                <div class="contact-item__label">WhatsApp</div>
+                <a class="link-inline" href="https://wa.me/916364959555?text=Hi%20Beej%203D%2C%20I%27d%20like%20to%20inquire%20about%20a%203D%20print." target="_blank" rel="noopener noreferrer">
+                  +91 63649 59555 (opens in new tab)
+                </a>
+              </div>
+              <a class="btn btn--lime btn--sm" href="https://wa.me/916364959555?text=Hi%20Beej%203D%2C%20I%27d%20like%20to%20inquire%20about%20a%203D%20print." target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp (opens in new tab)">
+                Chat on WhatsApp
+              </a>
+            </li>
+
+            <li class="contact-item">
+              <div>
+                <div class="contact-item__label">Email</div>
+                <a class="link-inline" href="mailto:beej3d@gmail.com?subject=Beej%203D%20Inquiry">beej3d@gmail.com</a>
+                <span class="copy-feedback" id="contact-copy-status" role="status" aria-live="polite"></span>
+              </div>
+              <button type="button" class="btn btn--secondary btn--sm" data-copy-email data-copy-feedback="contact-copy-status">
+                Copy Email
+              </button>
+            </li>
+
+            <li class="contact-item">
+              <div>
+                <div class="contact-item__label">Phone &amp; Instagram</div>
+                <div class="btn-group">
+                  <a class="link-inline" href="tel:+916364959555">6364959555</a>
+                  <a class="link-inline" href="https://www.instagram.com/beej_3d/" target="_blank" rel="noopener noreferrer">@beej_3d (opens in new tab)</a>
+                </div>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <form class="panel" id="quote-form" novalidate aria-labelledby="form-heading">
+          <div>
+            <p class="eyebrow">Quick Quote Message</p>
+            <h2 class="section-title" id="form-heading">Tell Us About Your Idea</h2>
+            <p class="section-lead">
+              Fill out these quick details to draft your message and open it straight in WhatsApp or your email app.
+            </p>
+          </div>
+
+          <div class="form-row-2">
+            <div class="field">
+              <label class="field__label" for="service">What do you need?</label>
+              <select class="field__control" id="service" name="service">
+                <option value="Custom 3D Prints">Custom 3D Prints</option>
+                <option value="3D Design & Modeling">3D Design &amp; Modeling</option>
+                <option value="Functional Prints">Functional Prints</option>
+                <option value="Personalized Gifts & More">Personalized Gifts &amp; More</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="quantity">Quantity</label>
+              <span class="field__hint" id="qty-hint">Enter 1 or more.</span>
+              <input
+                class="field__control"
+                id="quantity"
+                name="quantity"
+                type="text"
+                inputmode="numeric"
+                pattern="[1-9][0-9]*"
+                value="1"
+                required
+                aria-describedby="qty-hint"
+                data-error="qty-error"
+              >
+              <span class="field__error" id="qty-error">
+                <span role="img" aria-label="Error">!</span> Please enter a quantity of 1 or more.
+              </span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="full-name">Your Name <span class="field__hint">(optional)</span></label>
+            <input class="field__control" id="full-name" name="fullName" type="text" autocomplete="name" placeholder="Your name">
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="notes">Your Idea, Size, or Color Preference <span class="field__hint">(optional)</span></label>
+            <textarea
+              class="field__control field__textarea"
+              id="notes"
+              name="notes"
+              placeholder="Example: A custom desk nameplate in green, or a gift lamp for a birthday."
+            ></textarea>
+          </div>
+
+          <div class="field">
+            <span class="field__label">Message Preview</span>
+            <pre id="message-preview" class="message-preview" tabindex="0"></pre>
+          </div>
+
+          <div class="btn-group">
+            <a class="btn btn--lime" id="wa-send-link" href="https://wa.me/916364959555" target="_blank" rel="noopener noreferrer" aria-label="Send via WhatsApp (opens in new tab)">
+              Send via WhatsApp
+            </a>
+            <a class="btn btn--primary" id="email-send-link" href="mailto:beej3d@gmail.com">
+              Send via Email
+            </a>
+            <button type="button" class="btn btn--secondary" id="copy-msg-btn">Copy Message</button>
+          </div>
+          <span class="copy-feedback" id="copy-msg-feedback" role="status" aria-live="polite"></span>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="site-logo site-logo--dark" href="./index.html" aria-label="Beej 3D home">
+            <img src="./src/assets/beej3d-mark.png" alt="" width="38" height="38" loading="lazy" class="site-logo__mark">
+            <span>Beej <span class="logo-3">3</span><span class="logo-d">D</span></span>
+          </a>
+          <p class="footer-summary">
+            Design &bull; Print &bull; Customize. Custom 3D prints, 3D design &amp; modeling, functional prints, and personalized gifts by owner Ritvik Agarwal.
+          </p>
+        </div>
+
+        <nav class="footer-nav" aria-label="Footer">
+          <div>
+            <h2>Navigation</h2>
+            <ul>
+              <li><a href="./index.html">Home</a></li>
+              <li><a href="./about.html">About Us</a></li>
+              <li><a href="./services.html">Services</a></li>
+              <li><a href="./contact.html">Contact Us</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2>Contact (Ritvik Agarwal)</h2>
+            <ul>
+              <li><a href="mailto:beej3d@gmail.com">beej3d@gmail.com</a></li>
+              <li><a href="tel:+916364959555">+91 63649 59555</a></li>
+              <li><a href="https://wa.me/916364959555" target="_blank" rel="noopener noreferrer">WhatsApp (opens in new tab)</a></li>
+              <li><a href="https://www.instagram.com/beej_3d/" target="_blank" rel="noopener noreferrer">Instagram @beej_3d (opens in new tab)</a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Beej 3D &middot; Owner: Ritvik Agarwal</span>
+        <span>Website copyright &copy; 2026 minedkibbles21</span>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="./src/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Services | Beej 3D</title>
+  <meta name="description" content="Explore Beej 3D services: Custom 3D Prints, 3D Design & Modeling, Functional Prints, and Personalized Gifts & More.">
+  <link rel="icon" type="image/png" href="./src/assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap">
+  <link rel="stylesheet" href="./src/styles/main.css">
+</head>
+<body>
+  <a href="#main-heading" class="skip-link visually-hidden">Skip to main content</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner" id="header-inner">
+      <a class="site-logo" href="./index.html" aria-label="Beej 3D Home">
+        <img src="./src/assets/beej3d-mark.png" alt="" width="38" height="38" class="site-logo__mark">
+        <span>Beej <span class="logo-3">3</span><span class="logo-d">D</span></span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <button
+          class="menu-button"
+          type="button"
+          id="menu-button"
+          popovertarget="site-menu"
+          popovertargetaction="toggle"
+          aria-controls="site-menu"
+          aria-expanded="false"
+        >
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+          <span>Menu</span>
+        </button>
+
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a class="nav-link" href="./index.html">Home</a></li>
+          <li><a class="nav-link" href="./about.html">About Us</a></li>
+          <li><a class="nav-link" href="./services.html" aria-current="page">Services</a></li>
+          <li><a class="nav-link" href="./contact.html">Contact Us</a></li>
+          <li class="nav-cta-item"><a class="btn btn--primary btn--sm" href="./contact.html#quote">Get a Quote</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-banner" aria-labelledby="main-heading">
+      <div class="container">
+        <p class="eyebrow">Our Services</p>
+        <h1 id="main-heading" tabindex="-1">Design, Print &amp; Customize for Any Idea</h1>
+        <p>
+          From one-of-a-kind gifts and decorative pieces to everyday functional parts and custom 3D modeling—made to order without minimum limits.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="services-list-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">What We Offer</p>
+          <h2 class="section-title" id="services-list-heading">Four Core Ways We Help You</h2>
+        </div>
+
+        <div class="grid-2">
+          <article class="service-card" id="custom-prints">
+            <span class="service-card__tag">Service 01</span>
+            <h3>Custom 3D Prints</h3>
+            <p>
+              Turn your existing 3D design or concept into a clean, detailed physical object in your choice of colors and sizes.
+            </p>
+            <ul class="service-card__list">
+              <li>Display models, miniature figures, and architectural pieces</li>
+              <li>Custom accessories, stands, and organizers</li>
+              <li>Clean finishing and careful quality check</li>
+            </ul>
+            <div class="service-card__footer">
+              <a class="btn btn--primary btn--sm" href="./contact.html?service=Custom%203D%20Prints#quote">Inquire About Custom Prints</a>
+            </div>
+          </article>
+
+          <article class="service-card" id="design-modeling">
+            <span class="service-card__tag">Service 02</span>
+            <h3>3D Design &amp; Modeling</h3>
+            <p>
+              Do not have a 3D file yet? Share a rough sketch, reference photos, or simple measurements and we will design the 3D model for you.
+            </p>
+            <ul class="service-card__list">
+              <li>Custom models built from sketches or descriptions</li>
+              <li>Recreating broken clips, knobs, or missing pieces</li>
+              <li>Tweaks and size adjustments before printing</li>
+            </ul>
+            <div class="service-card__footer">
+              <a class="btn btn--primary btn--sm" href="./contact.html?service=3D%20Design%20%26%20Modeling#quote">Inquire About 3D Design</a>
+            </div>
+          </article>
+
+          <article class="service-card" id="functional-prints">
+            <span class="service-card__tag">Service 03</span>
+            <h3>Functional Prints</h3>
+            <p>
+              Practical, sturdy parts made to solve everyday problems at home, in your workspace, or for creative projects.
+            </p>
+            <ul class="service-card__list">
+              <li>Wall mounts, brackets, cable holders, and tool trays</li>
+              <li>Custom cases, covers, and protective housings</li>
+              <li>Built for strength and reliable everyday use</li>
+            </ul>
+            <div class="service-card__footer">
+              <a class="btn btn--primary btn--sm" href="./contact.html?service=Functional%20Prints#quote">Inquire About Functional Prints</a>
+            </div>
+          </article>
+
+          <article class="service-card" id="personalized-gifts">
+            <span class="service-card__tag">Service 04</span>
+            <h3>Personalized Gifts &amp; More</h3>
+            <p>
+              Thoughtful, memorable gifts customized with names, dates, logos, or favorite designs for birthdays, events, and teams.
+            </p>
+            <ul class="service-card__list">
+              <li>Custom nameplates, photo lamps, and keychains</li>
+              <li>Sculptural planters, desk decor, and keepsakes</li>
+              <li>Single unique gifts or matching sets for events</li>
+            </ul>
+            <div class="service-card__footer">
+              <a class="btn btn--primary btn--sm" href="./contact.html?service=Personalized%20Gifts%20%26%20More#quote">Inquire About Gifts</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tint" aria-labelledby="faq-heading">
+      <div class="container">
+        <div class="faq-header-row">
+          <div class="section-header section-header--compact">
+            <p class="eyebrow">Questions &amp; Answers</p>
+            <h2 class="section-title" id="faq-heading">Frequently Asked Questions</h2>
+          </div>
+          <button type="button" class="btn btn--secondary btn--sm" id="faq-toggle-all" aria-expanded="false">
+            Expand all
+          </button>
+        </div>
+
+        <div class="faq-list" id="faq-accordion">
+          <details class="faq-item">
+            <summary>Do I need a 3D file ready before contacting you?</summary>
+            <div class="faq-answer">
+              <p>Not at all. If you have a 3D file, great—just send it over. If not, you can share a rough drawing, a few photos, or just describe your idea and we can help design it.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Is there a minimum order quantity?</summary>
+            <div class="faq-answer">
+              <p>No minimum order. You are welcome to order just a single custom gift or replacement part, or multiple copies for an event or team.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>How do I get my finished prints?</summary>
+            <div class="faq-answer">
+              <p>We do not have a walk-in store or delivery service. Once your prints are ready, we share photos with you and arrange handover directly through WhatsApp or email.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>How is pricing decided?</summary>
+            <div class="faq-answer">
+              <p>Pricing depends on the size of your item, how long it takes to print, and whether custom 3D design is needed. We always share a clear quote upfront before starting.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="site-logo site-logo--dark" href="./index.html" aria-label="Beej 3D home">
+            <img src="./src/assets/beej3d-mark.png" alt="" width="38" height="38" loading="lazy" class="site-logo__mark">
+            <span>Beej <span class="logo-3">3</span><span class="logo-d">D</span></span>
+          </a>
+          <p class="footer-summary">
+            Design &bull; Print &bull; Customize. Custom 3D prints, 3D design &amp; modeling, functional prints, and personalized gifts by owner Ritvik Agarwal.
+          </p>
+        </div>
+
+        <nav class="footer-nav" aria-label="Footer">
+          <div>
+            <h2>Navigation</h2>
+            <ul>
+              <li><a href="./index.html">Home</a></li>
+              <li><a href="./about.html">About Us</a></li>
+              <li><a href="./services.html">Services</a></li>
+              <li><a href="./contact.html">Contact Us</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2>Contact (Ritvik Agarwal)</h2>
+            <ul>
+              <li><a href="mailto:beej3d@gmail.com">beej3d@gmail.com</a></li>
+              <li><a href="tel:+916364959555">+91 63649 59555</a></li>
+              <li><a href="https://wa.me/916364959555" target="_blank" rel="noopener noreferrer">WhatsApp (opens in new tab)</a></li>
+              <li><a href="https://www.instagram.com/beej_3d/" target="_blank" rel="noopener noreferrer">Instagram @beej_3d (opens in new tab)</a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Beej 3D &middot; Owner: Ritvik Agarwal</span>
+        <span>Website copyright &copy; 2026 minedkibbles21</span>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="./src/js/main.js"></script>
+</body>
+</html>

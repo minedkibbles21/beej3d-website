@@ -3,23 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="color-scheme" content="dark">
-  <script>
-    try {
-      var s = localStorage.getItem('beej3d-color-scheme');
-      if (s === 'light' || s === 'dark') {
-        document.querySelector('meta[name="color-scheme"]').content = s;
-        document.documentElement.dataset.theme = s;
-      }
-    } catch (e) {}
-  </script>
-  <title>Beej 3D | Bengaluru 3D Printing &amp; CAD Workshop</title>
-  <meta name="description" content="Custom 3D printing and CAD modeling in Bengaluru. Send your STL, STEP, or sketch via WhatsApp or email for 24–48 hour workshop turnaround.">
+  <title>Beej 3D | Design, Print &amp; Customize</title>
+  <meta name="description" content="Beej 3D: Custom 3D prints, 3D design & modeling, functional prints, and personalized gifts by Ritvik Agarwal. High quality, customizable, affordable.">
   <link rel="icon" type="image/png" href="./src/assets/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap">
-  <link rel="stylesheet" href="./src/styles/tokens.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap">
   <link rel="stylesheet" href="./src/styles/main.css">
 </head>
 <body>
@@ -27,44 +16,12 @@
 
   <header class="site-header" id="site-header">
     <div class="container header-inner" id="header-inner">
-      <a class="site-logo" href="#hero" aria-label="Beej 3D home">
-        <img
-          src="./src/assets/beej3d-mark.png"
-          alt=""
-          width="38"
-          height="38"
-          class="site-logo__mark"
-        >
-        <span>Beej <span class="site-logo__accent">3D</span></span>
+      <a class="site-logo" href="./index.html" aria-label="Beej 3D Home">
+        <img src="./src/assets/beej3d-mark.png" alt="" width="38" height="38" class="site-logo__mark">
+        <span>Beej <span class="logo-3">3</span><span class="logo-d">D</span></span>
       </a>
 
-      <div class="header-controls">
-        <button type="button" class="theme-toggle" id="theme-toggle-btn">
-          <span class="theme-toggle__to-light">
-            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="4" />
-              <line x1="12" y1="2" x2="12" y2="4" />
-              <line x1="12" y1="20" x2="12" y2="22" />
-              <line x1="4.93" y1="4.93" x2="6.34" y2="6.34" />
-              <line x1="17.66" y1="17.66" x2="19.07" y2="19.07" />
-              <line x1="2" y1="12" x2="4" y2="12" />
-              <line x1="20" y1="12" x2="22" y2="12" />
-              <line x1="4.93" y1="19.07" x2="6.34" y2="17.66" />
-              <line x1="17.66" y1="6.34" x2="19.07" y2="4.93" />
-            </svg>
-            <span class="theme-toggle__label-short">Light</span>
-            <span class="visually-hidden">Switch to light mode</span>
-          </span>
-          <span class="theme-toggle__to-dark">
-            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-            </svg>
-            <span class="theme-toggle__label-short">Dark</span>
-            <span class="visually-hidden">Switch to dark mode</span>
-          </span>
-        </button>
-
-        <nav class="site-nav" aria-label="Primary">
+      <nav class="site-nav" aria-label="Primary">
         <button
           class="menu-button"
           type="button"
@@ -83,592 +40,171 @@
         </button>
 
         <ul id="site-menu" class="site-menu" popover="auto">
-          <li><a class="nav-link" href="#capabilities">Capabilities</a></li>
-          <li><a class="nav-link" href="#materials">Materials</a></li>
-          <li><a class="nav-link" href="#recent-prints">Recent Prints</a></li>
-          <li><a class="nav-link" href="#quote">Quote Tool</a></li>
-          <li><a class="nav-link" href="#faq">FAQ</a></li>
-          <li><a class="btn btn--primary btn--sm" href="#contact">Send Files</a></li>
+          <li><a class="nav-link" href="./index.html" aria-current="page">Home</a></li>
+          <li><a class="nav-link" href="./about.html">About Us</a></li>
+          <li><a class="nav-link" href="./services.html">Services</a></li>
+          <li><a class="nav-link" href="./contact.html">Contact Us</a></li>
+          <li class="nav-cta-item"><a class="btn btn--primary btn--sm" href="./contact.html#quote">Get a Quote</a></li>
         </ul>
       </nav>
-      </div>
     </div>
   </header>
 
   <main id="main-content">
-    <section class="section section--hero" id="hero" aria-labelledby="main-heading">
+    <section class="hero section--dark" aria-labelledby="main-heading">
       <div class="container hero-grid">
         <div>
-          <p class="eyebrow">Bengaluru &middot; Custom 3D Printing &amp; CAD Workshop</p>
-          <h1 class="hero-title" id="main-heading" tabindex="-1">Custom 3D Prints, Functional Parts &amp; CAD Modeling in Bengaluru.</h1>
+          <p class="eyebrow">Design &bull; Print &bull; Customize</p>
+          <h1 class="hero-title" id="main-heading" tabindex="-1">Bring Your <span class="hero-title__accent">Ideas</span> to Life with 3D Printing.</h1>
           <p class="hero-lead">
-            Run by Ritvik Agarwal, Beej 3D is a Bengaluru-based freelance additive workshop built around plain pricing and quick turnaround. Send a CAD file or rough sketch via WhatsApp or email—we print, finish, and coordinate handover directly once your parts are ready.
+            Beej 3D turns sketches, photos, and concepts into custom 3D prints, helpful everyday parts, and personalized gifts—personally handled by owner Ritvik Agarwal.
           </p>
 
           <div class="btn-group">
-            <a
-              class="btn btn--accent"
-              href="https://wa.me/916364959555?text=Hi%20Beej%203D%2C%20I%27d%20like%20a%203D%20printing%20quote.%0A-%20File%20%2F%20part%3A%20%0A-%20Material%3A%20%0A-%20Quantity%3A%20"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              WhatsApp Quote (opens in new tab)
-            </a>
-            <a
-              class="btn btn--secondary"
-              href="mailto:beej3d@gmail.com?subject=Beej%203D%20Print%20Quote&body=Hi%20Beej%203D%2C%0A%0APlease%20find%20my%20part%20details%20below%20(3D%20file%20attached)%3A%0A-%20Preferred%20material%3A%20%0A-%20Quantity%3A%20"
-            >
-              Email Files: beej3d@gmail.com
-            </a>
+            <a class="btn btn--lime" href="./contact.html#quote">Request a Quote</a>
+            <a class="btn btn--outline-dark" href="./services.html">Explore Services</a>
           </div>
 
-          <div class="email-copy-row">
-            <button
-              type="button"
-              class="btn btn--ghost btn--sm"
-              data-copy-email
-              data-copy-feedback="hero-copy-status"
-            >
-              Copy Email (beej3d@gmail.com)
-            </button>
-            <a class="link-standalone" href="#quote">
-              Or format spec &amp; check STL dimensions <span class="nowrap-tail" aria-hidden="true">-&gt;</span>
-            </a>
-            <span class="copy-feedback" id="hero-copy-status" role="status" aria-live="polite"></span>
-          </div>
-
-          <div class="send-checklist">
-            <h2 class="send-checklist__title">What to send for a fast quote</h2>
-            <ul class="send-checklist__list">
-              <li><span class="send-checklist__num">01</span><span><strong>3D file:</strong> .STL, .STEP, .3MF, or dimension sketch</span></li>
-              <li><span class="send-checklist__num">02</span><span><strong>Material:</strong> PLA+, PETG, ABS, TPU, Resin (or ask)</span></li>
-              <li><span class="send-checklist__num">03</span><span><strong>Quantity:</strong> 1 test piece up to batch runs</span></li>
-            </ul>
-          </div>
-        </div>
-
-        <figure class="hero-visual">
-          <div class="hero-visual__frame">
-            <img
-              src="./src/assets/printer-showcase.webp"
-              alt="FDM 3D printer nozzle printing a ribbed green vase layer by layer on a dark build plate"
-              width="816"
-              height="612"
-              fetchpriority="high"
-              class="hero-visual__img"
-            >
-          </div>
-          <figcaption class="visually-hidden">In-house FDM printing at Beej 3D</figcaption>
-          <dl class="hero-telemetry">
-            <div class="hero-telemetry__item">
-              <dt>FDM Tolerance</dt>
-              <dd>&plusmn;0.2 mm</dd>
-            </div>
-            <div class="hero-telemetry__item">
-              <dt>Layer Height</dt>
-              <dd>0.12–0.28 mm</dd>
-            </div>
-            <div class="hero-telemetry__item">
-              <dt>Turnaround</dt>
-              <dd>24–48 hrs</dd>
-            </div>
-            <div class="hero-telemetry__item">
-              <dt>Accepted Files</dt>
-              <dd>STL / STEP / 3MF</dd>
-            </div>
-          </dl>
-        </figure>
-      </div>
-    </section>
-
-    <section class="section" id="capabilities" aria-labelledby="capabilities-heading">
-      <div class="container">
-        <div class="section-header">
-          <p class="eyebrow">Capabilities &amp; Workflow</p>
-          <h2 class="section-title" id="capabilities-heading">Four Things We Print &amp; Model Daily</h2>
-          <p class="section-lead">
-            No storefront cart or hidden setup fees. WhatsApp works best for quick questions and mobile file sharing; email is ideal for larger .STL, .STEP, .3MF packages, CAD drawings, and batch specs.
-          </p>
-        </div>
-
-        <ul class="capabilities-list" role="list">
-          <li class="capability-row">
-            <div class="capability-row__meta">
-              <span>01 / CUSTOM 3D PRINTS</span>
-              <span>0.12–0.28 MM</span>
-            </div>
-            <h3 class="capability-row__title">Custom 3D Prints</h3>
-            <p class="capability-row__body">
-              Architectural scale models, display props, figurines, and custom one-offs printed cleanly with calibrated seam placement and minimal support scarring.
-            </p>
-            <div class="capability-row__footer">
-              <a class="link-standalone" href="#quote" data-prefill-note="Custom 3D print — advise best layer height for visual finish.">
-                Prepare print spec <span class="nowrap-tail" aria-hidden="true">-&gt;</span>
-              </a>
-            </div>
-          </li>
-
-          <li class="capability-row">
-            <div class="capability-row__meta">
-              <span>02 / 3D DESIGN &amp; MODELING</span>
-              <span>CAD TO STL/STEP</span>
-            </div>
-            <h3 class="capability-row__title">3D Design &amp; Modeling</h3>
-            <p class="capability-row__body">
-              No CAD file yet? Send caliper measurements, photos of a broken clip, or a napkin sketch. We model watertight .STL and .STEP files ready for printing.
-            </p>
-            <div class="capability-row__footer">
-              <a class="link-standalone" href="#quote" data-prefill-note="Need CAD modeling from dimensions / reference photos.">
-                Scope modeling job <span class="nowrap-tail" aria-hidden="true">-&gt;</span>
-              </a>
-            </div>
-          </li>
-
-          <li class="capability-row">
-            <div class="capability-row__meta">
-              <span>03 / FUNCTIONAL PARTS</span>
-              <span>&plusmn;0.2 MM FIT</span>
-            </div>
-            <h3 class="capability-row__title">Functional Prints &amp; Enclosures</h3>
-            <p class="capability-row__body">
-              PCB housings, sensor mounts, alignment jigs, and replacement mechanical brackets built with 3–6 wall loops, gyroid infill, and optional M3 brass heat-set inserts.
-            </p>
-            <div class="capability-row__footer">
-              <a class="link-standalone" href="#quote" data-prefill-note="Functional bracket / enclosure — needs PETG or ABS strength.">
-                Configure functional spec <span class="nowrap-tail" aria-hidden="true">-&gt;</span>
-              </a>
-            </div>
-          </li>
-
-          <li class="capability-row">
-            <div class="capability-row__meta">
-              <span>04 / GIFTS &amp; SHORT BATCHES</span>
-              <span>1 TO 100+ UNITS</span>
-            </div>
-            <h3 class="capability-row__title">Personalized Gifts &amp; Small Runs</h3>
-            <p class="capability-row__body">
-              Custom nameplates, backlit lithophanes, ribbed planters, and event keepsakes—plus repeatable short batches for hardware startups without tooling costs.
-            </p>
-            <div class="capability-row__footer">
-              <a class="link-standalone" href="#quote" data-prefill-note="Personalized gift or small batch order.">
-                Format gift or batch note <span class="nowrap-tail" aria-hidden="true">-&gt;</span>
-              </a>
-            </div>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="section" id="materials" aria-labelledby="materials-heading">
-      <div class="container">
-        <div class="section-header">
-          <p class="eyebrow">Material Spec Sheet</p>
-          <h2 class="section-title" id="materials-heading">Honest Trade-Offs by Filament &amp; Resin</h2>
-          <p class="section-lead">
-            Different parts fail in different ways—heat in a car, UV outdoors, or brittle snap-fits. Here is how each material actually holds up.
-          </p>
-        </div>
-
-        <div class="table-scroll" role="region" aria-labelledby="materials-heading" tabindex="0">
-          <table class="spec-table">
-            <caption>Real print tolerances, layer heights, heat limits, and practical trade-offs across Beej 3D materials</caption>
-            <thead>
-              <tr>
-                <th scope="col">Material</th>
-                <th scope="col">Layer Height</th>
-                <th scope="col">Tolerance</th>
-                <th scope="col">Heat Limit</th>
-                <th scope="col">Trade-Off &amp; Practical Use</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <th scope="row">PLA+</th>
-                <td class="mono">0.12–0.28 mm</td>
-                <td class="mono">&plusmn;0.2 mm</td>
-                <td class="mono">~55 &deg;C</td>
-                <td>Lowest cost and cleanest sharp corners; avoid inside parked cars or near warm motors where it softens.</td>
-              </tr>
-              <tr>
-                <th scope="row">PETG</th>
-                <td class="mono">0.16–0.28 mm</td>
-                <td class="mono">&plusmn;0.2 mm</td>
-                <td class="mono">~75 &deg;C</td>
-                <td>Tougher and slightly flexible so clips do not snap easily; handles moisture well, slightly glossier finish.</td>
-              </tr>
-              <tr>
-                <th scope="row">ABS / ASA</th>
-                <td class="mono">0.16–0.24 mm</td>
-                <td class="mono">&plusmn;0.25 mm</td>
-                <td class="mono">~95 &deg;C</td>
-                <td>Handles engine-bay heat, UV sunlight (ASA), and acetone smoothing; wide flat parts need careful brims.</td>
-              </tr>
-              <tr>
-                <th scope="row">TPU (95A)</th>
-                <td class="mono">0.20–0.28 mm</td>
-                <td class="mono">&plusmn;0.3 mm</td>
-                <td class="mono">~80 &deg;C</td>
-                <td>Rubbery flex for gaskets, drone bumpers, and grips; prints slower and works best without steep overhangs.</td>
-              </tr>
-              <tr>
-                <th scope="row">SLA Resin</th>
-                <td class="mono">0.05 mm</td>
-                <td class="mono">&plusmn;0.1 mm</td>
-                <td class="mono">~65 &deg;C</td>
-                <td>Captures fine text, threads, and miniature details smoothly; less impact-resistant than PETG/ABS if dropped.</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="recent-prints" aria-labelledby="recent-prints-heading">
-      <div class="container">
-        <div class="section-header">
-          <p class="eyebrow">Workshop Output</p>
-          <h2 class="section-title" id="recent-prints-heading">Recent Prints Log</h2>
-          <p class="section-lead">
-            Representative jobs off our beds—showing actual materials, layer heights, finishing notes, and build turnaround.
-          </p>
-        </div>
-
-        <div class="table-scroll" role="region" aria-labelledby="recent-prints-heading" tabindex="0">
-          <table class="spec-table">
-            <caption>Recent workshop print jobs with material, layer height, finishing notes, and turnaround</caption>
-            <thead>
-              <tr>
-                <th scope="col">Part / Job</th>
-                <th scope="col">Material</th>
-                <th scope="col">Layer</th>
-                <th scope="col">Finish &amp; Print Notes</th>
-                <th scope="col">Turnaround</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <th scope="row">ESP32 Wall Sensor Enclosure (&times;12)</th>
-                <td>Matte Black PETG</td>
-                <td class="mono">0.20 mm</td>
-                <td>3 wall loops, 25% gyroid infill, M3 brass heat-set inserts pressed</td>
-                <td class="mono">36 hrs</td>
-              </tr>
-              <tr>
-                <th scope="row">Appliance Rack Wheel Clips (&times;6)</th>
-                <td>Grey ABS</td>
-                <td class="mono">0.16 mm</td>
-                <td>6 walls, 100% solid infill for hot-water load strength</td>
-                <td class="mono">24 hrs</td>
-              </tr>
-              <tr>
-                <th scope="row">Ribbed Spiral Desk Planter (130 mm)</th>
-                <td>Matte Olive PLA+</td>
-                <td class="mono">0.16 mm</td>
-                <td>Continuous spiral outer wall, clean brim deburred by hand</td>
-                <td class="mono">24 hrs</td>
-              </tr>
-              <tr>
-                <th scope="row">NEMA-17 Stepper Alignment Jig</th>
-                <td>Charcoal PETG</td>
-                <td class="mono">0.20 mm</td>
-                <td>4 walls, 40% infill, &plusmn;0.18 mm verified shaft bore fit</td>
-                <td class="mono">24 hrs</td>
-              </tr>
-              <tr>
-                <th scope="row">Backlit Lithophane Frame (110 mm)</th>
-                <td>Cool White PLA+</td>
-                <td class="mono">0.12 mm</td>
-                <td>100% infill photo-depth wall, light matte trim</td>
-                <td class="mono">48 hrs</td>
-              </tr>
-              <tr>
-                <th scope="row">Threaded Fluid Manifold Cap (&times;4)</th>
-                <td>Grey Tough SLA Resin</td>
-                <td class="mono">0.05 mm</td>
-                <td>Ultrasonic IPA wash, UV post-cured, support nibs wet-sanded</td>
-                <td class="mono">48 hrs</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="quote" aria-labelledby="quote-heading">
-      <div class="container">
-        <div class="section-header">
-          <p class="eyebrow">Quote Message Builder</p>
-          <h2 class="section-title" id="quote-heading">Check Your STL Size &amp; Send Straight to WhatsApp or Email</h2>
-          <p class="section-lead">
-            No checkout cart. Drop an optional .STL file below to inspect its millimeter dimensions locally in your browser, fill your print details, and launch WhatsApp or Email directly.
-          </p>
-        </div>
-
-        <div class="workbench-grid">
-          <form class="quote-builder" id="quote-spec-form" novalidate aria-labelledby="quote-heading">
-            <div class="field">
-              <label class="field__label" for="cad-file">
-                1. 3D File <span class="field__optional">(optional — .STL inspected locally; attach file in WhatsApp or Email)</span>
-              </label>
-              <span class="field__hint" id="file-hint">Supports .stl, .step, .stp, .3mf, or .obj. Larger multi-part archives work best via email.</span>
-              <input
-                class="field__control"
-                id="cad-file"
-                name="cadFile"
-                type="file"
-                accept=".stl,.obj,.step,.stp,.3mf"
-                aria-describedby="file-hint"
-              >
-            </div>
-
-            <div class="form-row-2">
-              <div class="field">
-                <label class="field__label" for="material">2. Preferred Material</label>
-                <select class="field__control" id="material" name="material">
-                  <option value="PLA+">PLA+ (Visual / Gifts)</option>
-                  <option value="PETG">PETG (Tough / Functional)</option>
-                  <option value="ABS / ASA">ABS / ASA (Heat / Outdoor)</option>
-                  <option value="TPU 95A">TPU 95A (Flexible)</option>
-                  <option value="SLA Resin">SLA Resin (0.05 mm Fine Detail)</option>
-                  <option value="Need recommendation">Not sure — recommend material</option>
-                </select>
-              </div>
-
-              <div class="field">
-                <label class="field__label" for="quantity">3. Quantity</label>
-                <span class="field__hint" id="qty-hint">Whole number (1 or more).</span>
-                <input
-                  class="field__control"
-                  id="quantity"
-                  name="quantity"
-                  type="text"
-                  inputmode="numeric"
-                  pattern="[1-9][0-9]*"
-                  value="1"
-                  required
-                  aria-describedby="qty-hint"
-                  data-error="qty-error"
-                >
-                <span class="field__error" id="qty-error">
-                  <span role="img" aria-label="Error">!</span> Enter a whole quantity of 1 or more.
-                </span>
-              </div>
-            </div>
-
-            <div class="field">
-              <label class="field__label" for="notes">4. Print / Tolerance Notes <span class="field__optional">(optional)</span></label>
-              <input
-                class="field__control"
-                id="notes"
-                name="notes"
-                type="text"
-                placeholder="Matte black, M3 screw fit, needed by Friday"
-              >
-            </div>
-
-            <div class="field">
-              <span class="field__label">Formatted Message Ready to Send</span>
-              <pre id="spec-preview-output" class="spec-preview-pre" tabindex="0"></pre>
-            </div>
-
-            <div class="btn-group">
-              <a
-                class="btn btn--accent"
-                id="wa-dispatch-link"
-                href="https://wa.me/916364959555"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Open in WhatsApp (opens in new tab)
-              </a>
-              <a
-                class="btn btn--secondary"
-                id="email-dispatch-link"
-                href="mailto:beej3d@gmail.com"
-              >
-                Open Email Draft
-              </a>
-              <button type="button" class="btn btn--ghost" id="copy-spec-btn">Copy Message</button>
-            </div>
-            <span class="copy-feedback" id="copy-spec-feedback" role="status" aria-live="polite"></span>
-          </form>
-
-          <aside class="viewer-panel" aria-label="Optional 3D mesh dimension inspector">
-            <div class="viewer-stage">
-              <canvas
-                id="inline-viewer-canvas"
-                class="viewer-canvas"
-                tabindex="0"
-                aria-label="Interactive 3D model preview. Drag with mouse or touch, or use arrow keys to rotate and R to reset."
-              ></canvas>
-              <span class="viewer-badge" id="viewer-model-badge">Spiral Planter (Sample)</span>
-            </div>
-
-            <div class="viewer-toolbar" role="group" aria-label="3D sample models and view controls">
-              <button type="button" class="btn btn--secondary btn--sm" data-preset="vase" aria-pressed="true">Planter</button>
-              <button type="button" class="btn btn--secondary btn--sm" data-preset="bracket" aria-pressed="false">Bracket</button>
-              <button type="button" class="btn btn--secondary btn--sm" data-preset="enclosure" aria-pressed="false">Enclosure</button>
-              <button type="button" class="btn btn--ghost btn--sm" id="toggle-rotation-btn">Pause rotation</button>
-              <button type="button" class="btn btn--ghost btn--sm" id="reset-view-btn">Reset</button>
-              <button
-                type="button"
-                class="btn btn--secondary btn--sm"
-                id="expand-viewer-btn"
-                command="show-modal"
-                commandfor="viewer-dialog"
-              >
-                Expand
-              </button>
-            </div>
-
-            <div class="estimate-box">
-              <dl class="estimate-dl">
-                <div>
-                  <dt>Bounding Dimensions</dt>
-                  <dd id="est-dimensions">84 &times; 84 &times; 128 mm</dd>
-                </div>
-                <div>
-                  <dt>Estimated Mesh Volume</dt>
-                  <dd id="est-volume">92 cm&sup3;</dd>
-                </div>
-              </dl>
-              <p class="field__hint">
-                STL dimensions are computed locally in your browser. Files never leave your device until you attach them in WhatsApp or email.
-              </p>
-            </div>
-          </aside>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="contact" aria-labelledby="contact-heading">
-      <div class="container studio-grid">
-        <div>
-          <p class="eyebrow">Direct Contact</p>
-          <h2 class="section-title" id="contact-heading">Send Your Files Directly on WhatsApp or Email</h2>
-          <p class="section-lead">
-            Beej 3D is a Bengaluru-based freelance 3D printing workshop led by <strong>Ritvik Agarwal</strong>. Send your CAD files or dimensions directly—once your parts are printed and finished, we share photos and coordinate handover via WhatsApp or email.
-          </p>
-
-          <ul class="contact-rows">
-            <li class="contact-row">
-              <div>
-                <div class="contact-row__label">WhatsApp &middot; Mobile Files &amp; Quick Questions</div>
-                <a class="link-inline" href="https://wa.me/916364959555?text=Hi%20Beej%203D%2C%20I%27d%20like%20a%20quote%20(sending%20file%2C%20material%2C%20qty)." target="_blank" rel="noopener noreferrer">
-                  Chat on WhatsApp: +91 63649 59555 (opens in new tab)
-                </a>
-              </div>
-              <a class="btn btn--accent btn--sm" href="https://wa.me/916364959555?text=Hi%20Beej%203D%2C%20here%20is%20my%203D%20file%2C%20preferred%20material%2C%20and%20quantity%3A" target="_blank" rel="noopener noreferrer" aria-label="Message on WhatsApp (opens in new tab)">
-                Message on WhatsApp
-              </a>
-            </li>
-
-            <li class="contact-row">
-              <div>
-                <div class="contact-row__label">Email &middot; Large STL / STEP / 3MF &amp; Batch Specs</div>
-                <a class="link-inline" href="mailto:beej3d@gmail.com?subject=Beej%203D%20Print%20Quote&body=3D%20file%20attached.%0AMaterial%3A%20%0AQuantity%3A%20">
-                  beej3d@gmail.com
-                </a>
-                <span class="copy-feedback" id="contact-copy-status" role="status" aria-live="polite"></span>
-              </div>
-              <div class="contact-row__actions">
-                <button
-                  type="button"
-                  class="btn btn--secondary btn--sm"
-                  data-copy-email
-                  data-copy-feedback="contact-copy-status"
-                >
-                  Copy Email
-                </button>
-              </div>
-            </li>
-
-            <li class="contact-row">
-              <div>
-                <div class="contact-row__label">Phone &amp; Instagram</div>
-                <div class="contact-row__actions">
-                  <a class="link-inline mono" href="tel:+916364959555">6364959555</a>
-                  <span aria-hidden="true">&middot;</span>
-                  <a class="link-inline" href="https://www.instagram.com/beej_3d/" target="_blank" rel="noopener noreferrer">@beej_3d (opens in new tab)</a>
-                </div>
-              </div>
-              <span class="field__hint mono">Include: File &middot; Material &middot; Qty</span>
-            </li>
+          <ul class="hero-pillars" aria-label="Core studio values">
+            <li><span class="pillar-dot" aria-hidden="true"></span>High Quality</li>
+            <li><span class="pillar-dot" aria-hidden="true"></span>Customizable</li>
+            <li><span class="pillar-dot" aria-hidden="true"></span>Affordable</li>
           </ul>
         </div>
 
-        <figure class="studio-card-frame">
-          <img
-            src="./src/assets/business-card-front.webp"
-            alt="Beej 3D contact card for Ritvik Agarwal showing email beej3d@gmail.com, phone 6364959555, and Instagram beej_3d"
-            width="1078"
-            height="422"
-            loading="lazy"
-          >
-          <figcaption class="visually-hidden">Beej 3D freelance studio contact reference</figcaption>
+        <figure class="hero-showcase">
+          <div class="hero-showcase__frame">
+            <img
+              src="./src/assets/printer-showcase.webp"
+              alt="A 3D printer creating a bright green spiral vase"
+              width="816"
+              height="612"
+              fetchpriority="high"
+            >
+          </div>
+          <figcaption class="visually-hidden">Beej 3D printing showcase</figcaption>
         </figure>
       </div>
     </section>
 
-    <section class="section" id="faq" aria-labelledby="faq-heading">
+    <section class="section" aria-labelledby="home-services-heading">
       <div class="container">
-        <div class="faq-header-row">
-          <div class="section-header section-header--compact">
-            <p class="eyebrow">Common Questions</p>
-            <h2 class="section-title" id="faq-heading">Practical Answers Before You Send a File</h2>
-          </div>
-          <button
-            type="button"
-            class="btn btn--secondary btn--sm"
-            id="faq-toggle-all"
-            aria-expanded="false"
-          >
-            Expand all
-          </button>
+        <div class="section-header">
+          <p class="eyebrow">Our Services</p>
+          <h2 class="section-title" id="home-services-heading">What We Create at Beej 3D</h2>
+          <p class="section-lead">
+            Whether you already have a design or are starting from scratch with a rough idea, we help bring your project into the physical world.
+          </p>
         </div>
 
-        <div class="faq-list" id="faq-accordion">
-          <details class="faq-item">
-            <summary>Which should I use—WhatsApp or Email?</summary>
-            <div class="faq-answer">
-              <p>Use WhatsApp (+91 63649 59555) for quick questions, material advice, or sharing a single STL/STEP file from your phone. Use email (beej3d@gmail.com) when sending multiple CAD parts, engineering drawings, large .3MF/.STEP packages, or batch specifications.</p>
+        <div class="grid-2">
+          <article class="service-card">
+            <span class="service-card__tag">01 &middot; Custom Creations</span>
+            <h3>Custom 3D Prints</h3>
+            <p>Display models, architectural pieces, figurines, and custom projects printed cleanly in the color and size you need.</p>
+            <div class="service-card__footer">
+              <a class="link-arrow" href="./services.html#custom-prints">Explore Custom 3D Prints <span aria-hidden="true">-&gt;</span></a>
             </div>
-          </details>
+          </article>
 
-          <details class="faq-item">
-            <summary>How do I get my finished prints once they are ready?</summary>
-            <div class="faq-answer">
-              <p>We do not operate a walk-in storefront or run our own delivery fleet. Once your parts are printed and cleaned, we share photos and coordinate handover directly via WhatsApp or email.</p>
+          <article class="service-card">
+            <span class="service-card__tag">02 &middot; Concept to Model</span>
+            <h3>3D Design &amp; Modeling</h3>
+            <p>Have an idea, hand sketch, or reference photo? We create custom 3D models from scratch so your vision is ready to print.</p>
+            <div class="service-card__footer">
+              <a class="link-arrow" href="./services.html#design-modeling">Explore 3D Design &amp; Modeling <span aria-hidden="true">-&gt;</span></a>
             </div>
-          </details>
+          </article>
 
-          <details class="faq-item">
-            <summary>What specs should I include when asking for a quote?</summary>
-            <div class="faq-answer">
-              <p>Send three details: your 3D file (.STL, .STEP, .3MF, or dimension sketch), preferred material (or ask us to recommend one), and quantity.</p>
+          <article class="service-card">
+            <span class="service-card__tag">03 &middot; Everyday Utility</span>
+            <h3>Functional Prints</h3>
+            <p>Sturdy brackets, desk organizers, holders, replacement clips, and practical parts made for real daily use.</p>
+            <div class="service-card__footer">
+              <a class="link-arrow" href="./services.html#functional-prints">Explore Functional Prints <span aria-hidden="true">-&gt;</span></a>
             </div>
-          </details>
+          </article>
 
-          <details class="faq-item">
-            <summary>What tolerances and turnaround times can I expect?</summary>
-            <div class="faq-answer">
-              <p>Standard FDM parts print at 0.12–0.28 mm layer heights with &plusmn;0.2 mm dimensional tolerance, and SLA resin prints at 0.05 mm with &plusmn;0.1 mm tolerance. Most single parts and small prototypes wrap up within 24–48 hours.</p>
+          <article class="service-card">
+            <span class="service-card__tag">04 &middot; Made for Gifting</span>
+            <h3>Personalized Gifts &amp; More</h3>
+            <p>Custom nameplates, photo lamps, ribbed planters, keychains, and thoughtful keepsakes tailored for any occasion.</p>
+            <div class="service-card__footer">
+              <a class="link-arrow" href="./services.html#personalized-gifts">Explore Personalized Gifts <span aria-hidden="true">-&gt;</span></a>
             </div>
-          </details>
+          </article>
+        </div>
+      </div>
+    </section>
 
-          <details class="faq-item">
-            <summary>Can you model a part if I only have measurements or a broken piece?</summary>
-            <div class="faq-answer">
-              <p>Yes. Share photos alongside ruler or caliper measurements on WhatsApp or email, and we can build a clean CAD model and send screenshots for approval before printing.</p>
-            </div>
-          </details>
+    <section class="section section--tint" aria-labelledby="process-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">How It Works</p>
+          <h2 class="section-title" id="process-heading">Four Simple Steps from Idea to Finished Print</h2>
+          <p class="section-lead">
+            No complicated forms—just share what you want to make and we guide you through the rest.
+          </p>
+        </div>
 
-          <details class="faq-item">
-            <summary>Is there a minimum order quantity?</summary>
-            <div class="faq-answer">
-              <p>No minimum. We regularly print single replacement brackets and personalized gifts as well as 20–100+ unit production batches.</p>
-            </div>
-          </details>
+        <div class="grid-4">
+          <article class="process-step">
+            <span class="process-step__num">STEP 01</span>
+            <h3>Share Your Idea</h3>
+            <p>Message us on WhatsApp or email with your sketch, photo, or 3D file and tell us how many pieces you need.</p>
+          </article>
+
+          <article class="process-step">
+            <span class="process-step__num">STEP 02</span>
+            <h3>Plan &amp; Quote</h3>
+            <p>We review your project, suggest colors or adjustments, and give you a clear, affordable quote upfront.</p>
+          </article>
+
+          <article class="process-step">
+            <span class="process-step__num">STEP 03</span>
+            <h3>Print &amp; Finish</h3>
+            <p>Your piece is printed with care, cleaned up neatly, and checked so it looks and works the way you expected.</p>
+          </article>
+
+          <article class="process-step">
+            <span class="process-step__num">STEP 04</span>
+            <h3>Ready for You</h3>
+            <p>We send photos of your finished print and coordinate handover directly via WhatsApp or email.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--dark" aria-labelledby="why-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">Why Beej 3D</p>
+          <h2 class="section-title" id="why-heading">Built Around Three Simple Promises</h2>
+          <p class="section-lead">
+            Whether you need a single personalized gift or a batch of custom pieces, every order gets personal attention.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="highlight-card">
+            <h3>High Quality</h3>
+            <p>Carefully printed and cleanly finished parts with smooth surfaces and dependable durability.</p>
+          </article>
+
+          <article class="highlight-card">
+            <h3>Customizable</h3>
+            <p>Custom sizes, colors, text, and shapes adjusted directly to fit your idea.</p>
+          </article>
+
+          <article class="highlight-card">
+            <h3>Affordable</h3>
+            <p>Fair, transparent pricing with no minimum order size—order 1 piece or many.</p>
+          </article>
+        </div>
+
+        <div class="btn-group btn-group--spaced">
+          <a class="btn btn--lime" href="./contact.html#quote">Start an Inquiry</a>
+          <a class="btn btn--outline-dark" href="./about.html">About Ritvik &amp; Beej 3D</a>
         </div>
       </div>
     </section>
@@ -678,103 +214,43 @@
     <div class="container">
       <div class="footer-grid">
         <div>
-          <a class="site-logo" href="#hero" aria-label="Beej 3D back to top">
-            <img
-              src="./src/assets/beej3d-mark.png"
-              alt=""
-              width="38"
-              height="38"
-              loading="lazy"
-              class="site-logo__mark"
-            >
-            <span>Beej <span class="site-logo__accent">3D</span></span>
+          <a class="site-logo site-logo--dark" href="./index.html" aria-label="Beej 3D home">
+            <img src="./src/assets/beej3d-mark.png" alt="" width="38" height="38" loading="lazy" class="site-logo__mark">
+            <span>Beej <span class="logo-3">3</span><span class="logo-d">D</span></span>
           </a>
           <p class="footer-summary">
-            Bengaluru-based 3D printing &amp; CAD modeling workshop by Ritvik Agarwal. Send your 3D file, material, and quantity via WhatsApp or email for a direct quote.
+            Design &bull; Print &bull; Customize. Custom 3D prints, 3D design &amp; modeling, functional prints, and personalized gifts by owner Ritvik Agarwal.
           </p>
-          <div class="email-copy-row">
-            <a class="btn btn--accent btn--sm" href="https://wa.me/916364959555?text=Hi%20Beej%203D%2C%20here%20are%20my%20print%20details%20(file%2C%20material%2C%20qty)%3A" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Quote (opens in new tab)">
-              WhatsApp Quote
-            </a>
-            <button
-              type="button"
-              class="btn btn--secondary btn--sm"
-              data-copy-email
-              data-copy-feedback="footer-copy-status"
-            >
-              Copy beej3d@gmail.com
-            </button>
-            <span class="copy-feedback" id="footer-copy-status" role="status" aria-live="polite"></span>
-          </div>
         </div>
 
         <nav class="footer-nav" aria-label="Footer">
           <div>
-            <h2 class="footer-nav__heading">Workshop</h2>
-            <ul class="footer-nav__list">
-              <li><a class="footer-nav__link" href="#capabilities">Capabilities</a></li>
-              <li><a class="footer-nav__link" href="#materials">Material Specs</a></li>
-              <li><a class="footer-nav__link" href="#recent-prints">Recent Prints Log</a></li>
-              <li><a class="footer-nav__link" href="#quote">Quote Builder</a></li>
-              <li><a class="footer-nav__link" href="#faq">FAQ</a></li>
+            <h2>Navigation</h2>
+            <ul>
+              <li><a href="./index.html">Home</a></li>
+              <li><a href="./about.html">About Us</a></li>
+              <li><a href="./services.html">Services</a></li>
+              <li><a href="./contact.html">Contact Us</a></li>
             </ul>
           </div>
           <div>
-            <h2 class="footer-nav__heading">Send Files &amp; Specs</h2>
-            <ul class="footer-nav__list">
-              <li>
-                <a class="footer-nav__link" href="https://wa.me/916364959555?text=Hi%20Beej%203D%2C%20sending%20my%20file%2C%20material%2C%20and%20quantity%3A" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp (+91 63649 59555) (opens in new tab)">
-                  WhatsApp (+91 63649 59555)
-                </a>
-              </li>
-              <li>
-                <a class="footer-nav__link" href="mailto:beej3d@gmail.com?subject=Beej%203D%20Print%20Quote&body=3D%20file%20attached.%0AMaterial%3A%20%0AQuantity%3A%20">
-                  Email (beej3d@gmail.com)
-                </a>
-              </li>
-              <li><a class="footer-nav__link mono" href="tel:+916364959555">Call: 6364959555</a></li>
-              <li><a class="footer-nav__link" href="https://www.instagram.com/beej_3d/" target="_blank" rel="noopener noreferrer" aria-label="Instagram (@beej_3d) (opens in new tab)">Instagram (@beej_3d)</a></li>
+            <h2>Contact (Ritvik Agarwal)</h2>
+            <ul>
+              <li><a href="mailto:beej3d@gmail.com">beej3d@gmail.com</a></li>
+              <li><a href="tel:+916364959555">+91 63649 59555</a></li>
+              <li><a href="https://wa.me/916364959555" target="_blank" rel="noopener noreferrer">WhatsApp (opens in new tab)</a></li>
+              <li><a href="https://www.instagram.com/beej_3d/" target="_blank" rel="noopener noreferrer">Instagram @beej_3d (opens in new tab)</a></li>
             </ul>
           </div>
         </nav>
       </div>
 
       <div class="footer-bottom">
-        <span>&copy; 2026 Beej 3D &middot; Bengaluru 3D Printing Workshop</span>
-        <span>Send: 3D File &middot; Material &middot; Qty</span>
+        <span>&copy; 2026 Beej 3D &middot; Owner: Ritvik Agarwal</span>
+        <span>Website copyright &copy; 2026 minedkibbles21</span>
       </div>
     </div>
   </footer>
-
-  <dialog id="viewer-dialog" class="studio-dialog" closedby="any" aria-labelledby="viewer-dialog-title">
-    <div class="dialog-head">
-      <h1 id="viewer-dialog-title">3D Mesh Dimension Inspector</h1>
-      <button type="button" class="btn btn--icon" id="close-viewer-dialog" command="close" commandfor="viewer-dialog" aria-label="Close 3D inspector">
-        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-          <line x1="18" y1="6" x2="6" y2="18" />
-          <line x1="6" y1="6" x2="18" y2="18" />
-        </svg>
-      </button>
-    </div>
-    <div class="dialog-body">
-      <div class="viewer-stage">
-        <canvas
-          id="modal-viewer-canvas"
-          class="viewer-canvas"
-          tabindex="0"
-          aria-label="Expanded 3D model viewport. Drag or use arrow keys to rotate."
-        ></canvas>
-        <span class="viewer-badge" id="modal-viewer-badge">Spiral Planter (Sample)</span>
-      </div>
-      <div class="viewer-toolbar">
-        <button type="button" class="btn btn--ghost btn--sm" id="modal-toggle-rotation-btn">Pause rotation</button>
-        <button type="button" class="btn btn--ghost btn--sm" id="modal-reset-view-btn">Reset</button>
-      </div>
-      <p class="field__hint">
-        Drag or use arrow keys to rotate, or press R to reset. Select an .STL file in the Quote Builder to inspect your own model.
-      </p>
-    </div>
-  </dialog>
 
   <script type="module" src="./src/js/main.js"></script>
 </body>
