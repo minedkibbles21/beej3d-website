@@ -185,6 +185,8 @@ body {
 
 main {
   flex: 1;
+  min-inline-size: 0;
+  max-inline-size: 100%;
 }
 
 img,
@@ -254,6 +256,7 @@ a:hover {
   z-index: 60;
   background-color: var(--bg-base);
   border-block-end: 1px solid var(--border-subtle);
+  overflow-x: clip;
 }
 
 .site-header.is-measuring *,
@@ -383,8 +386,9 @@ a:hover {
   inset: auto;
   inset-block-start: 4.75rem;
   inset-block-start: anchor(--menu-button bottom);
-  inset-inline-end: 1rem;
-  inline-size: min(calc(100dvw - 2rem), 20rem);
+  inset-inline: 1rem;
+  margin-inline-start: auto;
+  inline-size: min(100%, 20rem);
   max-inline-size: calc(100dvw - 2rem);
   block-size: fit-content;
   max-block-size: calc(100dvh - 6rem);
@@ -551,6 +555,7 @@ a:hover {
 /* ================= Hero & Section Foundations ================= */
 .section {
   padding-block: var(--space-8);
+  overflow-x: clip;
 }
 
 .section--alt {
@@ -627,6 +632,7 @@ p:last-child {
 .hero {
   padding-block: clamp(3rem, 7vw, 5.5rem);
   border-block-end: 1px solid var(--border-subtle);
+  overflow-x: clip;
   background:
     radial-gradient(62rem 28rem at 85% 0%, color-mix(in oklab, var(--brand-teal) 14%, transparent), transparent 65%),
     radial-gradient(50rem 26rem at 15% 100%, color-mix(in oklab, var(--brand-lime) 10%, transparent), transparent 65%);
@@ -848,41 +854,36 @@ p:last-child {
   flex-direction: column;
 }
 
-.photo-placeholder {
+.team-portrait-frame {
   position: relative;
   aspect-ratio: 4 / 3;
   background:
-    linear-gradient(135deg, var(--bg-elevated), var(--bg-subtle));
-  border-block-end: 1px dashed var(--border-control);
+    radial-gradient(24rem 14rem at 50% 25%, color-mix(in oklab, var(--brand-teal) 18%, transparent), transparent 70%),
+    radial-gradient(18rem 12rem at 80% 85%, color-mix(in oklab, var(--brand-lime) 12%, transparent), transparent 72%),
+    var(--bg-elevated);
+  border-block-end: 1px solid var(--border-subtle);
+  overflow: hidden;
   display: grid;
-  place-items: center;
-  text-align: center;
-  padding: var(--space-4);
-  color: var(--text-muted);
+  place-items: end center;
+  padding-block-start: var(--space-3);
 }
 
-.photo-placeholder-inner {
-  display: grid;
-  justify-items: center;
-  gap: var(--space-2);
+.team-portrait-frame img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  -webkit-mask-image: linear-gradient(to bottom, #000000 72%, rgba(0, 0, 0, 0.85) 88%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000000 72%, rgba(0, 0, 0, 0.85) 88%, transparent 100%);
 }
 
-.photo-placeholder svg {
-  inline-size: 3.25rem;
-  block-size: 3.25rem;
-  color: var(--brand-teal);
-}
-
-.placeholder-badge {
-  font-size: 0.78rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  padding: 0.25rem 0.65rem;
-  border-radius: var(--radius-pill);
-  background-color: var(--bg-raised);
-  border: 1px solid var(--border-control);
-  color: var(--text-secondary);
+.team-email {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.94rem;
+  font-weight: 600;
+  margin-block-start: 0.15rem;
 }
 
 .team-body {
@@ -905,7 +906,9 @@ p:last-child {
   padding: var(--space-6);
   box-shadow: var(--shadow-card);
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-5);
+  min-inline-size: 0;
 }
 
 .ig-header {
