@@ -2,157 +2,276 @@ if (!Object.hasOwn(HTMLElement.prototype, 'popover')) {
   import('@oddbird/popover-polyfill');
 }
 
-const STUDIO_EMAIL = 'beej3d@gmail.com';
-const STUDIO_WHATSAPP = '916364959555';
+/**
+ * Single source of truth for Beej 3D contact and Instagram widget state.
+ * Populate `instagramUrl` when the Instagram profile link is ready.
+ */
+export const BEEJ3D_CONFIG = {
+  email: 'support@beej3d.com',
+  whatsappNumber: '916364959555',
+  whatsappDisplay: '+91 63649 59555',
+  instagramUrl: '',
+  instagramHandle: 'Instagram link coming soon',
+};
 
-// 1. Responsive Navigation
-const siteHeader = document.getElementById('site-header');
-const headerInner = document.getElementById('header-inner');
-const siteMenu = document.getElementById('site-menu');
-const menuButton = document.getElementById('menu-button');
+const STORAGE_KEY = 'beej3d-color-scheme';
 
-let lastMeasuredWidth = 0;
-
-function syncNavbarLayout() {
-  if (!siteHeader || !headerInner || !siteMenu) return;
-
-  const currentWidth = siteHeader.clientWidth;
-  const wasOpen = siteMenu.matches(':popover-open') || siteMenu.classList.contains(':popover-open');
-  const currentlyWide = siteHeader.classList.contains('is-wide');
-
-  if (!currentlyWide && currentWidth <= lastMeasuredWidth && lastMeasuredWidth !== 0) {
-    return;
-  }
-  lastMeasuredWidth = currentWidth;
-
-  siteHeader.classList.add('is-measuring');
-  siteHeader.classList.add('is-wide');
-  const fitsInline = headerInner.scrollWidth <= headerInner.clientWidth;
-
-  if (fitsInline) {
-    siteMenu.removeAttribute('popover');
-    menuButton?.setAttribute('aria-expanded', 'false');
-  } else {
-    siteHeader.classList.remove('is-wide');
-    siteMenu.setAttribute('popover', 'auto');
-    if (wasOpen && typeof siteMenu.showPopover === 'function') {
-      try {
-        siteMenu.showPopover();
-      } catch {
-        // Ignore
-      }
-    }
-  }
-
-  requestAnimationFrame(() => {
-    siteHeader.classList.remove('is-measuring');
-  });
-}
-
-if (siteHeader && siteMenu) {
-  const ro = new ResizeObserver(() => syncNavbarLayout());
-  ro.observe(siteHeader);
-  ro.observe(siteMenu);
-  syncNavbarLayout();
-
-  siteMenu.addEventListener('toggle', (e) => {
-    menuButton?.setAttribute('aria-expanded', String(e.newState === 'open'));
-  });
-}
-
-// 2. Copy Email + Polite Live Announcer
+// Polite live announcer shared across form validation, copies, and filters
 const announcer = document.createElement('div');
 announcer.setAttribute('aria-live', 'polite');
-announcer.classList.add('visually-hidden');
+announcer.className = 'visually-hidden';
 document.body.append(announcer);
 
-function showCopyStatus(feedbackEl, message) {
-  if (feedbackEl) feedbackEl.textContent = message;
-  announcer.textContent = message;
+let announceTimer;
+function announce(text, delayMs = 60) {
+  clearTimeout(announceTimer);
+  announcer.textContent = '';
+  announceTimer = setTimeout(() => {
+    announcer.textContent = text;
+  }, delayMs);
 }
 
-document.querySelectorAll('[data-copy-email]').forEach((btn) => {
-  btn.addEventListener('click', async () => {
-    const feedbackId = btn.getAttribute('data-copy-feedback');
-    const feedbackEl = feedbackId ? document.getElementById(feedbackId) : null;
+/* ================= Dark-Default / Light-Changeable Theme Toggle ================= */
+function getActiveScheme() {
+  const meta = document.querySelector('meta[name="color-scheme"]');
+  const content = meta?.getAttribute('content');
+  if (content === 'light' || content === 'dark') return content;
+  return 'dark';
+}
+
+function setColorScheme(scheme, persist = true) {
+  const normalized = scheme === 'light' ? 'light' : 'dark';
+  const meta = document.querySelector('meta[name="color-scheme"]');
+  if (meta) meta.setAttribute('content', normalized);
+  if (persist) {
     try {
-      await navigator.clipboard.writeText(STUDIO_EMAIL);
-      showCopyStatus(feedbackEl, `Copied ${STUDIO_EMAIL}`);
+      localStorage.setItem(STORAGE_KEY, normalized);
     } catch {
-      showCopyStatus(feedbackEl, `Email: ${STUDIO_EMAIL}`);
+      // Ignore storage access errors in restricted browsing modes
+    }
+  }
+  document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
+    btn.setAttribute('aria-pressed', String(normalized === 'light'));
+  });
+}
+
+function initThemeToggle() {
+  setColorScheme(getActiveScheme(), false);
+
+  document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const next = getActiveScheme() === 'dark' ? 'light' : 'dark';
+      setColorScheme(next, true);
+      announce(next === 'light' ? 'Switched to light theme' : 'Switched to dark theme');
+    });
+  });
+
+  window.addEventListener('storage', (event) => {
+    if (event.key === STORAGE_KEY && (event.newValue === 'light' || event.newValue === 'dark')) {
+      setColorScheme(event.newValue, false);
     }
   });
-});
-
-// 3. FAQ Accordion Expand / Collapse All (services.html)
-const faqSection = document.getElementById('faq-accordion');
-const faqToggleAllBtn = document.getElementById('faq-toggle-all');
-
-if (faqSection && faqToggleAllBtn) {
-  const detailsList = [...faqSection.querySelectorAll(':scope > details')];
-
-  const syncToggleBtn = () => {
-    const allOpen = detailsList.every((d) => d.open);
-    faqToggleAllBtn.setAttribute('aria-expanded', String(allOpen));
-    faqToggleAllBtn.textContent = allOpen ? 'Collapse all' : 'Expand all';
-  };
-
-  faqToggleAllBtn.addEventListener('click', () => {
-    const shouldExpand = faqToggleAllBtn.getAttribute('aria-expanded') !== 'true';
-    for (const d of detailsList) d.open = shouldExpand;
-    syncToggleBtn();
-  });
-
-  faqSection.addEventListener('toggle', syncToggleBtn, { capture: true });
 }
 
-// 4. Contact Quote Message Builder (contact.html)
-const quoteForm = document.getElementById('quote-form');
-if (quoteForm) {
-  const serviceEl = document.getElementById('service');
-  const qtyEl = document.getElementById('quantity');
-  const nameEl = document.getElementById('full-name');
-  const notesEl = document.getElementById('notes');
+/* ================= Responsive Navigation (ResizeObserver + Popover) ================= */
+function initNavbar() {
+  const header = document.querySelector('.site-header');
+  const inner = header?.querySelector('.header-inner');
+  const menu = document.getElementById('site-menu');
+  if (!header || !inner || !menu) return;
+
+  let lastWide = null;
+  let lastWidth = 0;
+
+  const measure = () => {
+    const currentWidth = header.clientWidth;
+    if (lastWide === false && currentWidth <= lastWidth) return;
+    lastWidth = currentWidth;
+
+    const wasOpen = menu.matches(':popover-open') || menu.classList.contains(':popover-open');
+    header.classList.add('is-measuring');
+    if (wasOpen && typeof menu.hidePopover === 'function') {
+      try {
+        menu.hidePopover();
+      } catch {
+        // Ignore if polyfill has not upgraded yet
+      }
+    }
+
+    header.classList.add('is-wide');
+    menu.removeAttribute('popover');
+
+    const fits = inner.scrollWidth <= inner.clientWidth + 1;
+    header.classList.toggle('is-wide', fits);
+    if (!fits) {
+      menu.setAttribute('popover', 'auto');
+      if (wasOpen && typeof menu.showPopover === 'function') {
+        try {
+          menu.showPopover();
+        } catch {
+          // Safe no-op if hidden
+        }
+      }
+    }
+
+    lastWide = fits;
+    requestAnimationFrame(() => header.classList.remove('is-measuring'));
+  };
+
+  const ro = new ResizeObserver(measure);
+  ro.observe(header);
+  ro.observe(menu);
+  if (document.fonts?.ready) {
+    document.fonts.ready.then(measure);
+  }
+  measure();
+}
+
+/* ================= Copy Email Action ================= */
+function initCopyEmail() {
+  document.querySelectorAll('[data-copy-email]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const targetId = btn.dataset.statusTarget;
+      const statusEl = targetId ? document.getElementById(targetId) : null;
+      try {
+        await navigator.clipboard.writeText(BEEJ3D_CONFIG.email);
+        const msg = `Copied ${BEEJ3D_CONFIG.email} to clipboard.`;
+        if (statusEl) statusEl.textContent = msg;
+        announce(msg);
+      } catch {
+        const msg = `Email: ${BEEJ3D_CONFIG.email}`;
+        if (statusEl) statusEl.textContent = msg;
+        announce(msg);
+      }
+    });
+  });
+}
+
+/* ================= Instagram Widget & Modal Preview ================= */
+function initInstagramWidget() {
+  // Sync future Instagram URL across widget links when set in BEEJ3D_CONFIG
+  document.querySelectorAll('[data-instagram-action]').forEach((el) => {
+    if (BEEJ3D_CONFIG.instagramUrl) {
+      if (el.tagName === 'A') {
+        el.href = BEEJ3D_CONFIG.instagramUrl;
+        el.target = '_blank';
+        el.rel = 'noopener noreferrer';
+      }
+    } else if (el.tagName === 'BUTTON') {
+      el.addEventListener('click', () => {
+        const notice = el.closest('[data-ig-widget]')?.querySelector('[data-ig-status-note]');
+        if (notice) {
+          notice.hidden = false;
+          announce(notice.textContent.trim());
+        }
+      });
+    }
+  });
+
+  // Filter chips per widget instance
+  document.querySelectorAll('[data-ig-widget]').forEach((widget) => {
+    const chips = widget.querySelectorAll('[data-ig-filter]');
+    const posts = widget.querySelectorAll('[data-ig-post]');
+    chips.forEach((chip) => {
+      chip.addEventListener('click', () => {
+        const cat = chip.dataset.igFilter;
+        chips.forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
+        let visibleCount = 0;
+        posts.forEach((post) => {
+          const match = cat === 'all' || post.dataset.igCategory === cat;
+          post.hidden = !match;
+          if (match) visibleCount += 1;
+        });
+        announce(`Showing ${visibleCount} Instagram concept ${visibleCount === 1 ? 'post' : 'posts'}`);
+      });
+    });
+  });
+
+  // Native <dialog> detail preview on clicking an Instagram grid post
+  const dialog = document.getElementById('ig-preview-dialog');
+  if (!dialog) return;
+
+  const titleEl = dialog.querySelector('[data-ig-modal-title]');
+  const catEl = dialog.querySelector('[data-ig-modal-cat]');
+  const descEl = dialog.querySelector('[data-ig-modal-desc]');
+  const enquiryLink = dialog.querySelector('[data-ig-modal-enquiry]');
+  const closeBtn = dialog.querySelector('[data-ig-modal-close]');
+
+  document.querySelectorAll('[data-ig-post]').forEach((post) => {
+    post.addEventListener('click', () => {
+      const title = post.dataset.igTitle || 'Custom Creation Preview';
+      const cat = post.dataset.igCategoryLabel || 'Beej 3D';
+      const desc = post.dataset.igDesc || '';
+      if (titleEl) titleEl.textContent = title;
+      if (catEl) catEl.textContent = cat;
+      if (descEl) descEl.textContent = desc;
+      if (enquiryLink) {
+        const params = new URLSearchParams({ topic: title });
+        enquiryLink.href = `contact.html?${params.toString()}#enquire`;
+      }
+      dialog.showModal();
+    });
+  });
+
+  closeBtn?.addEventListener('click', () => dialog.close());
+}
+
+/* ================= Services FAQ Expand / Collapse All ================= */
+function initFaqAccordion() {
+  const section = document.getElementById('faq-accordion');
+  const toggleBtn = section?.querySelector('[data-toggle-all]');
+  if (!section || !toggleBtn) return;
+
+  const items = () => section.querySelectorAll(':scope .accordion > details');
+
+  toggleBtn.addEventListener('click', () => {
+    const expand = toggleBtn.getAttribute('aria-expanded') !== 'true';
+    for (const d of items()) d.open = expand;
+    toggleBtn.setAttribute('aria-expanded', String(expand));
+  });
+
+  section.addEventListener(
+    'toggle',
+    (event) => {
+      if (!event.target.matches('details')) return;
+      const list = [...items()];
+      toggleBtn.setAttribute('aria-expanded', String(list.every((d) => d.open)));
+    },
+    { capture: true },
+  );
+}
+
+/* ================= Contact Quote Builder + Accessible Validation ================= */
+function initQuoteForm() {
+  const form = document.getElementById('quote-form');
+  if (!form) return;
+
+  const params = new URLSearchParams(window.location.search);
+  const serviceSelect = document.getElementById('project-type');
+  const notesInput = document.getElementById('project-notes');
+  const nameInput = document.getElementById('customer-name');
+  const qtyInput = document.getElementById('project-qty');
   const previewEl = document.getElementById('message-preview');
   const waLink = document.getElementById('wa-send-link');
   const emailLink = document.getElementById('email-send-link');
-  const copyBtn = document.getElementById('copy-msg-btn');
-  const copyFeedback = document.getElementById('copy-msg-feedback');
+  const copyMsgBtn = document.getElementById('copy-msg-btn');
+  const msgStatus = document.getElementById('msg-copy-status');
 
-  const params = new URLSearchParams(window.location.search);
-  const requestedService = params.get('service');
-  if (requestedService && serviceEl) {
-    const matchOption = [...serviceEl.options].find((o) => o.value === requestedService);
-    if (matchOption) serviceEl.value = requestedService;
-  }
-
-  function syncLinks() {
-    const service = serviceEl?.value || 'Custom 3D Prints';
-    const rawQty = (qtyEl?.value || '1').trim();
-    const qty = /^[1-9][0-9]*$/.test(rawQty) ? rawQty : '1';
-    const sender = (nameEl?.value || '').trim();
-    const notes = (notesEl?.value || '').trim() || 'Looking for a quote and recommendations.';
-
-    const lines = [
-      'Hi Ritvik (Beej 3D), I would like to inquire about a 3D print:',
-      ...(sender ? [`• Name: ${sender}`] : []),
-      `• Service: ${service}`,
-      `• Quantity: ${qty}`,
-      `• Details / Idea: ${notes}`,
-    ];
-    const messageText = lines.join('\n');
-
-    if (previewEl) previewEl.textContent = messageText;
-    if (waLink) {
-      waLink.href = `https://wa.me/${STUDIO_WHATSAPP}?text=${encodeURIComponent(messageText)}`;
-    }
-    if (emailLink) {
-      const subject = encodeURIComponent(`Beej 3D Inquiry — ${service}`);
-      const body = encodeURIComponent(messageText);
-      emailLink.href = `mailto:${STUDIO_EMAIL}?subject=${subject}&body=${body}`;
+  const preselectService = params.get('service');
+  const preselectTopic = params.get('topic');
+  if (preselectService && serviceSelect) {
+    for (const opt of serviceSelect.options) {
+      if (opt.value.toLowerCase() === preselectService.toLowerCase()) {
+        serviceSelect.value = opt.value;
+        break;
+      }
     }
   }
+  if (preselectTopic && notesInput && !notesInput.value) {
+    notesInput.value = `Interested in something similar to: ${preselectTopic}`;
+  }
 
+  // Accessible :user-invalid + aria-invalid synchronization
   const linkError = (el, shown) => {
     const errorId = el.dataset.error;
     if (!errorId) return;
@@ -165,117 +284,127 @@ if (quoteForm) {
   };
 
   const supportsUserInvalid = CSS.supports('selector(:user-invalid)');
-  const dirtyState = new WeakMap();
   const flagged = new WeakSet();
-  const announced = new WeakSet();
-  let announceTimer;
-  let announcedField;
+  const announcedFields = new WeakSet();
 
-  const spokenText = (node) => {
-    const copy = node.cloneNode(true);
-    copy.querySelectorAll('[aria-hidden="true"]').forEach((n) => n.remove());
-    copy.querySelectorAll('[role="img"][aria-label]').forEach((n) => n.replaceWith(`${n.getAttribute('aria-label')}: `));
-    return copy.textContent.replace(/\s+/g, ' ').trim();
-  };
-
-  const announceError = (el) => {
-    const error = document.getElementById(el.dataset.error);
-    if (!error) return;
-    const label = el.labels?.[0] ? `${spokenText(el.labels[0])}: ` : '';
-    clearTimeout(announceTimer);
-    announcer.textContent = '';
-    announcedField = el;
-    announceTimer = setTimeout(() => {
-      announcer.textContent = label + spokenText(error);
-    }, 500);
-  };
-
-  const isFieldInvalid = (el) => {
-    if (supportsUserInvalid) return el.matches(':user-invalid');
-    return el.classList.contains('user-invalid-fallback');
-  };
-
-  const syncAria = (el, announce = false) => {
+  const syncFieldAria = (el, shouldAnnounce = false) => {
     if (!el.matches?.('input, select, textarea')) return;
-    const invalid = isFieldInvalid(el);
+    const invalid = supportsUserInvalid
+      ? el.matches(':user-invalid')
+      : el.classList.contains('user-invalid-fallback');
+
     if (invalid) {
-      if (announce && !announced.has(el)) {
-        announceError(el);
-        announced.add(el);
-      }
       el.setAttribute('aria-invalid', 'true');
       linkError(el, true);
       flagged.add(el);
+      if (shouldAnnounce && !announcedFields.has(el)) {
+        const err = document.getElementById(el.dataset.error || '');
+        if (err) announce(err.textContent.trim(), 500);
+        announcedFields.add(el);
+      }
     } else if (flagged.has(el) || el.getAttribute('aria-invalid') !== 'true') {
       el.setAttribute('aria-invalid', 'false');
       linkError(el, false);
       flagged.delete(el);
-      announced.delete(el);
-      if (announcedField === el) {
-        clearTimeout(announceTimer);
-        announcer.textContent = '';
-      }
+      announcedFields.delete(el);
     }
   };
 
-  quoteForm.querySelectorAll('input, select, textarea').forEach((el) => syncAria(el));
+  form.querySelectorAll('input, select, textarea').forEach((el) => {
+    el.setAttribute('aria-invalid', 'false');
+  });
 
-  const updateFallback = (el) => {
-    if (supportsUserInvalid || !el.checkValidity) return;
-    const valid = el.validity.valid;
-    el.classList.toggle('user-invalid-fallback', !valid);
-    el.classList.toggle('user-valid-fallback', valid);
-  };
-
-  quoteForm.addEventListener(
+  form.addEventListener(
     'blur',
     (e) => {
-      const el = e.target;
-      if (!supportsUserInvalid && el.matches?.('input, select, textarea')) {
-        const st = dirtyState.get(el) || { interacted: false, blurred: false };
-        st.blurred = true;
-        dirtyState.set(el, st);
-        if (st.interacted) updateFallback(el);
+      if (!supportsUserInvalid && e.target.checkValidity) {
+        e.target.classList.toggle('user-invalid-fallback', !e.target.validity.valid);
       }
-      syncAria(el, true);
+      syncFieldAria(e.target, true);
     },
-    true
+    true,
   );
 
-  quoteForm.addEventListener('input', (e) => {
-    const el = e.target;
-    if (!supportsUserInvalid && el.matches?.('input, select, textarea')) {
-      const st = dirtyState.get(el) || { interacted: false, blurred: false };
-      st.interacted = true;
-      dirtyState.set(el, st);
-      if (st.blurred) updateFallback(el);
+  form.addEventListener('input', (e) => {
+    if (!supportsUserInvalid && e.target.checkValidity && e.target.classList.contains('user-invalid-fallback')) {
+      e.target.classList.toggle('user-invalid-fallback', !e.target.validity.valid);
     }
-    if (el.hasAttribute('aria-invalid')) syncAria(el);
-    syncLinks();
+    if (e.target.hasAttribute('aria-invalid')) syncFieldAria(e.target, false);
   });
 
-  quoteForm.addEventListener(
-    'change',
+  form.addEventListener(
+    'invalid',
     (e) => {
-      syncAria(e.target, true);
-      syncLinks();
+      if (!supportsUserInvalid) e.target.classList.add('user-invalid-fallback');
+      announcedFields.add(e.target);
+      syncFieldAria(e.target, false);
     },
-    true
+    true,
   );
 
-  quoteForm.addEventListener('submit', (e) => {
+  const buildMessage = () => {
+    const name = nameInput?.value.trim() || '[Your Name]';
+    const service = serviceSelect?.value || 'Personalised goodies & gifts';
+    const qty = qtyInput?.value.trim() || '1';
+    const notes = notesInput?.value.trim() || '[Share your idea, reference photo, size or occasion]';
+    return [
+      'Hi Beej 3D team,',
+      `Name: ${name}`,
+      `Project type: ${service}`,
+      `Estimated quantity: ${qty}`,
+      `Idea / details: ${notes}`,
+    ].join('\n');
+  };
+
+  const refreshLinks = () => {
+    const body = buildMessage();
+    if (previewEl) previewEl.textContent = body;
+    if (waLink) {
+      waLink.href = `https://wa.me/${BEEJ3D_CONFIG.whatsappNumber}?text=${encodeURIComponent(body)}`;
+    }
+    if (emailLink) {
+      const subject = `Beej 3D Enquiry — ${serviceSelect?.value || 'Custom Creation'}`;
+      emailLink.href = `mailto:${BEEJ3D_CONFIG.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    }
+  };
+
+  form.addEventListener('input', refreshLinks);
+  form.addEventListener('change', refreshLinks);
+
+  form.addEventListener('submit', (e) => {
     e.preventDefault();
+    if (!form.checkValidity()) {
+      const firstInvalid = form.querySelector(':invalid');
+      if (!supportsUserInvalid) {
+        form.querySelectorAll(':invalid').forEach((el) => {
+          el.classList.add('user-invalid-fallback');
+          syncFieldAria(el, false);
+        });
+      }
+      firstInvalid?.focus();
+      return;
+    }
+    refreshLinks();
+    window.open(waLink.href, '_blank', 'noopener,noreferrer');
   });
 
-  copyBtn?.addEventListener('click', async () => {
-    if (!previewEl) return;
+  copyMsgBtn?.addEventListener('click', async () => {
+    refreshLinks();
     try {
-      await navigator.clipboard.writeText(previewEl.textContent);
-      showCopyStatus(copyFeedback, 'Message copied to clipboard.');
+      await navigator.clipboard.writeText(buildMessage());
+      if (msgStatus) msgStatus.textContent = 'Enquiry summary copied to clipboard.';
+      announce('Enquiry summary copied to clipboard.');
     } catch {
-      showCopyStatus(copyFeedback, 'Select and copy the message box above.');
+      if (msgStatus) msgStatus.textContent = 'Select and copy the message preview above.';
     }
   });
 
-  syncLinks();
+  refreshLinks();
 }
+
+initThemeToggle();
+initNavbar();
+initCopyEmail();
+initInstagramWidget();
+initFaqAccordion();
+initQuoteForm();

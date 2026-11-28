@@ -1,18 +1,17 @@
 {
   "name": "beej3d-website",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
-  "description": "Beej 3D — Design, Print, Customize",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview"
   },
-  "devDependencies": {
-    "vite": "^6.0.0"
-  },
   "dependencies": {
     "@oddbird/popover-polyfill": "^0.4.1"
+  },
+  "devDependencies": {
+    "vite": "^6.0.0"
   }
 }
