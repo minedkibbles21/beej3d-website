@@ -161,6 +161,7 @@
 html {
   font-family: var(--font-sans);
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -179,6 +180,7 @@ body {
   font-size: 1.0625rem;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
 }
 
 main {
@@ -234,6 +236,7 @@ a:hover {
 .container {
   width: 100%;
   max-width: var(--container-max);
+  min-inline-size: 0;
   margin-inline: auto;
   padding-inline: var(--space-5);
 }
@@ -298,28 +301,6 @@ a:hover {
   display: inline-flex;
   align-items: baseline;
   gap: 0;
-}
-
-.card-destination {
-  display: block;
-  text-decoration: none;
-  color: inherit;
-  border-radius: var(--radius-md);
-}
-
-.card-destination .card {
-  transition: border-color 180ms ease, transform 180ms ease, background-color 180ms ease;
-}
-
-.card-destination:hover .card,
-.card-destination:focus-visible .card {
-  border-color: var(--brand-lime);
-  background-color: var(--bg-elevated);
-  transform: translateY(-2px);
-}
-
-.card-destination:hover .destination-cta {
-  color: var(--brand-lime);
 }
 
 .brand-3 {
@@ -403,7 +384,7 @@ a:hover {
   inset-block-start: 4.75rem;
   inset-block-start: anchor(--menu-button bottom);
   inset-inline-end: 1rem;
-  inline-size: min(84dvw, 22rem);
+  inline-size: min(calc(100dvw - 2rem), 20rem);
   max-inline-size: calc(100dvw - 2rem);
   block-size: fit-content;
   max-block-size: calc(100dvh - 6rem);
@@ -1419,6 +1400,102 @@ dialog.ig-dialog::backdrop {
   color: var(--text-muted);
 }
 
+/* ================= Mobile Gallery Swipe Panels ================= */
+.carousel-markers {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .ig-widget,
+  .hero-panel {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+  }
+
+  .carousel-shell {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-3);
+    min-inline-size: 0;
+    max-inline-size: 100%;
+  }
+
+  .carousel-markers {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.2rem;
+    padding-block: 0.15rem;
+  }
+
+  .carousel-markers[hidden] {
+    display: none;
+  }
+
+  .carousel-marker {
+    inline-size: 26px;
+    block-size: 26px;
+    padding: 9px;
+    border: 0;
+    border-radius: var(--radius-pill);
+    background-color: var(--border-control);
+    background-clip: content-box;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: inline-size 160ms ease, background-color 160ms ease;
+  }
+
+  .carousel-marker[aria-current="true"] {
+    inline-size: 38px;
+    padding: 8px 6px;
+    background-color: var(--brand-lime);
+    outline: 1.5px solid var(--brand-teal);
+    outline-offset: -5px;
+  }
+
+  [data-mobile-carousel] {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: stretch;
+    gap: var(--space-4);
+    inline-size: 100%;
+    max-inline-size: 100%;
+    min-inline-size: 0;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    touch-action: manipulation;
+    scrollbar-width: none;
+    padding-block-end: 0.25rem;
+  }
+
+  [data-mobile-carousel]::-webkit-scrollbar {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    [data-mobile-carousel] {
+      scroll-behavior: smooth;
+    }
+  }
+
+  [data-mobile-carousel] > * {
+    flex: 0 0 100%;
+    scroll-snap-align: center;
+    min-inline-size: 0;
+  }
+
+  /* Continuous CSS order parking at both ends (active when >= 3 unhidden slides) */
+  [data-mobile-carousel][data-carousel-loop="order"] > :first-child {
+    order: clamp(0, var(--current) - (var(--children-count, sibling-count()) - 3), 1);
+  }
+
+  [data-mobile-carousel][data-carousel-loop="order"] > :last-child {
+    order: calc(-1 * clamp(0, 2 - var(--current), 1));
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -1446,6 +1523,10 @@ dialog.ig-dialog::backdrop {
     background-color: Highlight;
     color: HighlightText;
     border: 2px solid ButtonBorder;
+  }
+  .carousel-marker[aria-current="true"] {
+    background-color: Highlight;
+    outline: 2px solid HighlightText;
   }
   .site-menu a[aria-current="page"] {
     border-block-end: 3px solid Highlight;

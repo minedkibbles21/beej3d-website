@@ -181,6 +181,7 @@ function initInstagramWidget() {
           post.hidden = !match;
           if (match) visibleCount += 1;
         });
+        widget.querySelector('[data-mobile-carousel]')?._carouselRefresh?.();
         announce(`Showing ${visibleCount} Instagram concept ${visibleCount === 1 ? 'post' : 'posts'}`);
       });
     });
@@ -401,9 +402,307 @@ function initQuoteForm() {
   refreshLinks();
 }
 
+/* ================= Mobile Looping Swipe Gallery Panels ================= */
+function initMobileCarousels() {
+  const mobileQuery = window.matchMedia('(max-width: 760px)');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const supportsSiblingCount = CSS.supports('order: sibling-count()');
+  const supportsScrollEnd = 'onscrollend' in window;
+  const controllers = [];
+
+  document.querySelectorAll('[data-mobile-carousel]').forEach((track) => {
+    const label = track.dataset.mobileCarousel || 'Gallery items';
+    const shell = document.createElement('div');
+    shell.className = 'carousel-shell';
+    shell.setAttribute('role', 'region');
+    shell.setAttribute('aria-roledescription', 'carousel');
+    shell.setAttribute('aria-label', label);
+
+    track.parentNode.insertBefore(shell, track);
+
+    const markersNav = document.createElement('nav');
+    markersNav.className = 'carousel-markers';
+    markersNav.setAttribute('aria-label', `Choose item in ${label}`);
+
+    track.setAttribute('tabindex', '0');
+    track.setAttribute('role', 'group');
+    track.setAttribute('aria-label', 'Slides');
+
+    const status = document.createElement('p');
+    status.className = 'visually-hidden';
+    status.setAttribute('role', 'status');
+    status.setAttribute('aria-live', 'polite');
+
+    shell.append(track, markersNav, status);
+
+    let settledIdx = -1;
+    let pendingTarget = null;
+    let pendingTargetLeft = null;
+    let queuedDirection = 0;
+    let rafId = 0;
+    let scrollFallbackTimer = 0;
+
+    const getAllSlides = () => [...track.children];
+    const getVisibleSlides = () => getAllSlides().filter((el) => !el.hidden);
+    const getVisualSlides = () => [...getVisibleSlides()].sort((a, b) => a.offsetLeft - b.offsetLeft);
+    const usesOrderLoop = () => {
+      const all = getAllSlides();
+      return mobileQuery.matches && all.length >= 3 && all.every((el) => !el.hidden);
+    };
+
+    const getCenterOffset = (slide) => slide.offsetLeft - (track.clientWidth - slide.offsetWidth) / 2;
+
+    const getNearestOrigIndex = () => {
+      const visible = getVisibleSlides();
+      if (!visible.length) return 0;
+      const trackCenter = track.scrollLeft + track.clientWidth / 2;
+      let bestIdx = 0;
+      let bestDist = Infinity;
+      visible.forEach((slide, idx) => {
+        const slideCenter = slide.offsetLeft + slide.offsetWidth / 2;
+        const dist = Math.abs(slideCenter - trackCenter);
+        if (dist < bestDist) {
+          bestDist = dist;
+          bestIdx = idx;
+        }
+      });
+      return bestIdx;
+    };
+
+    const rebuildMarkers = () => {
+      const visible = getVisibleSlides();
+      markersNav.innerHTML = '';
+      visible.forEach((slide, idx) => {
+        slide.setAttribute('role', 'group');
+        slide.setAttribute('aria-roledescription', 'slide');
+        slide.setAttribute('aria-label', `${idx + 1} of ${visible.length}`);
+
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'carousel-marker';
+        dot.setAttribute('aria-label', `Go to item ${idx + 1} of ${visible.length}`);
+        dot.dataset.slideIndex = String(idx);
+        dot.addEventListener('click', () => goToOriginalIndex(idx));
+        markersNav.append(dot);
+      });
+
+      if (usesOrderLoop()) {
+        track.dataset.carouselLoop = 'order';
+        if (!supportsSiblingCount) {
+          track.style.setProperty('--children-count', String(visible.length));
+        }
+      } else {
+        delete track.dataset.carouselLoop;
+        track.style.removeProperty('--children-count');
+        track.style.removeProperty('--current');
+      }
+
+      markersNav.hidden = visible.length <= 1;
+    };
+
+    const updateMarkerAndCounterUI = (origIdx) => {
+      const visible = getVisibleSlides();
+      const total = visible.length;
+      if (!total) return;
+      markersNav.querySelectorAll('.carousel-marker').forEach((dot, idx) => {
+        if (idx === origIdx) dot.setAttribute('aria-current', 'true');
+        else dot.removeAttribute('aria-current');
+      });
+    };
+
+    const scrollToSlideInstantOrSmooth = (slide, smooth = true) => {
+      const delta = getCenterOffset(slide) - track.scrollLeft;
+      track.scrollBy({
+        left: delta,
+        behavior: smooth && !reducedMotion.matches ? 'smooth' : 'instant',
+      });
+    };
+
+    const applyParkingWithCompensation = (origIdx, lockOverflow = true) => {
+      const visible = getVisibleSlides();
+      if (!visible[origIdx] || !usesOrderLoop()) return;
+      const beforeSlide = visible[origIdx];
+      const beforeLeft = beforeSlide.offsetLeft;
+
+      track.style.scrollSnapType = 'none';
+      if (lockOverflow) track.style.overflowX = 'hidden';
+      track.style.setProperty('--current', String(origIdx));
+
+      const afterLeft = beforeSlide.offsetLeft;
+      if (afterLeft !== beforeLeft) {
+        track.scrollBy({ left: afterLeft - beforeLeft, behavior: 'instant' });
+      }
+      track.style.scrollSnapType = '';
+
+      if (lockOverflow) {
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            track.style.overflowX = '';
+          });
+        });
+      }
+    };
+
+    const goToOriginalIndex = (targetOrigIdx) => {
+      if (!mobileQuery.matches) return;
+      const visible = getVisibleSlides();
+      const targetSlide = visible[targetOrigIdx];
+      if (!targetSlide) return;
+
+      const currentOrig = pendingTarget ?? getNearestOrigIndex();
+      if (targetOrigIdx === currentOrig) return;
+
+      // Reset to DOM sequence before jumping via marker so direct trips never wrap awkwardly
+      if (usesOrderLoop()) {
+        const currentSlide = visible[currentOrig] || visible[0];
+        const beforeLeft = currentSlide.offsetLeft;
+        track.style.scrollSnapType = 'none';
+        track.style.setProperty('--current', 'initial');
+        const afterLeft = currentSlide.offsetLeft;
+        if (afterLeft !== beforeLeft) {
+          track.scrollBy({ left: afterLeft - beforeLeft, behavior: 'instant' });
+        }
+        track.style.scrollSnapType = '';
+      }
+
+      pendingTarget = targetOrigIdx;
+      pendingTargetLeft = track.scrollLeft;
+      updateMarkerAndCounterUI(targetOrigIdx);
+      scrollToSlideInstantOrSmooth(targetSlide, true);
+    };
+
+    const stepDirection = (dir) => {
+      if (!mobileQuery.matches) return;
+      const visible = getVisibleSlides();
+      if (visible.length <= 1) return;
+
+      // Hold rapid arrow click if slides are currently unparked for a marker jump
+      if (usesOrderLoop() && track.style.getPropertyValue('--current') === 'initial') {
+        queuedDirection = dir;
+        return;
+      }
+
+      const visual = getVisualSlides();
+      const currentOrig = pendingTarget ?? getNearestOrigIndex();
+      const currentSlide = visible[currentOrig];
+      const visualIdx = Math.max(0, visual.indexOf(currentSlide));
+
+      let nextVisualIdx = visualIdx + dir;
+      if (nextVisualIdx < 0) nextVisualIdx = visual.length - 1;
+      if (nextVisualIdx >= visual.length) nextVisualIdx = 0;
+
+      const nextSlide = visual[nextVisualIdx];
+      const nextOrigIdx = visible.indexOf(nextSlide);
+      pendingTarget = nextOrigIdx;
+      pendingTargetLeft = track.scrollLeft;
+      updateMarkerAndCounterUI(nextOrigIdx);
+      scrollToSlideInstantOrSmooth(nextSlide, true);
+    };
+
+    const handleScrollSettled = () => {
+      if (!mobileQuery.matches) return;
+      const visible = getVisibleSlides();
+      if (!visible.length) return;
+
+      // Ignore scrollend belonging to an earlier scroll when a new target was just requested from that exact position
+      if (pendingTarget !== null && pendingTargetLeft !== null && Math.abs(track.scrollLeft - pendingTargetLeft) < 2) {
+        return;
+      }
+
+      const currentIdx = getNearestOrigIndex();
+      pendingTarget = null;
+      pendingTargetLeft = null;
+
+      if (usesOrderLoop()) {
+        const hadQueued = queuedDirection !== 0;
+        applyParkingWithCompensation(currentIdx, !hadQueued);
+      }
+
+      updateMarkerAndCounterUI(currentIdx);
+
+      if (settledIdx !== -1 && settledIdx !== currentIdx) {
+        status.textContent = `Item ${currentIdx + 1} of ${visible.length}`;
+      }
+      settledIdx = currentIdx;
+
+      if (queuedDirection !== 0) {
+        const dir = queuedDirection;
+        queuedDirection = 0;
+        stepDirection(dir);
+      }
+    };
+
+    track.addEventListener('keydown', (event) => {
+      if (!mobileQuery.matches || event.target !== track) return;
+      if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        stepDirection(-1);
+      } else if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        stepDirection(1);
+      }
+    });
+
+    track.addEventListener(
+      'scroll',
+      () => {
+        if (!mobileQuery.matches) return;
+        if (pendingTarget === null && !rafId) {
+          rafId = requestAnimationFrame(() => {
+            rafId = 0;
+            updateMarkerAndCounterUI(getNearestOrigIndex());
+          });
+        }
+        if (!supportsScrollEnd) {
+          clearTimeout(scrollFallbackTimer);
+          scrollFallbackTimer = setTimeout(handleScrollSettled, 130);
+        }
+      },
+      { passive: true },
+    );
+
+    if (supportsScrollEnd) {
+      track.addEventListener('scrollend', handleScrollSettled);
+    }
+
+    const syncForViewport = () => {
+      rebuildMarkers();
+      if (mobileQuery.matches) {
+        settledIdx = 0;
+        track.scrollTo({ left: 0, behavior: 'instant' });
+        if (usesOrderLoop()) {
+          applyParkingWithCompensation(0, false);
+        }
+        updateMarkerAndCounterUI(0);
+      } else {
+        delete track.dataset.carouselLoop;
+        track.style.removeProperty('--current');
+        track.style.removeProperty('--children-count');
+        track.style.removeProperty('overflow-x');
+        track.style.removeProperty('scroll-snap-type');
+      }
+    };
+
+    track._carouselRefresh = () => {
+      pendingTarget = null;
+      queuedDirection = 0;
+      settledIdx = -1;
+      syncForViewport();
+    };
+
+    syncForViewport();
+    controllers.push(syncForViewport);
+  });
+
+  mobileQuery.addEventListener('change', () => {
+    controllers.forEach((sync) => sync());
+  });
+}
+
 initThemeToggle();
 initNavbar();
 initCopyEmail();
 initInstagramWidget();
+initMobileCarousels();
 initFaqAccordion();
 initQuoteForm();
