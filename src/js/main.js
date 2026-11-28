@@ -3,15 +3,14 @@ if (!Object.hasOwn(HTMLElement.prototype, 'popover')) {
 }
 
 /**
- * Single source of truth for Beej 3D contact and Instagram widget state.
- * Populate `instagramUrl` when the Instagram profile link is ready.
+ * Single source of truth for Beej3D contact and Instagram widget state.
  */
 export const BEEJ3D_CONFIG = {
   email: 'support@beej3d.com',
   whatsappNumber: '916364959555',
   whatsappDisplay: '+91 63649 59555',
-  instagramUrl: '',
-  instagramHandle: 'Instagram link coming soon',
+  instagramUrl: 'https://www.instagram.com/beej_3d?gwpx=MTFiazdnamZxcnprag==',
+  instagramHandle: '@beej_3d',
 };
 
 const STORAGE_KEY = 'beej3d-color-scheme';
@@ -200,7 +199,7 @@ function initInstagramWidget() {
   document.querySelectorAll('[data-ig-post]').forEach((post) => {
     post.addEventListener('click', () => {
       const title = post.dataset.igTitle || 'Custom Creation Preview';
-      const cat = post.dataset.igCategoryLabel || 'Beej 3D';
+      const cat = post.dataset.igCategoryLabel || 'Beej3D';
       const desc = post.dataset.igDesc || '';
       if (titleEl) titleEl.textContent = title;
       if (catEl) catEl.textContent = cat;
@@ -348,7 +347,7 @@ function initQuoteForm() {
     const qty = qtyInput?.value.trim() || '1';
     const notes = notesInput?.value.trim() || '[Share your idea, reference photo, size or occasion]';
     return [
-      'Hi Beej 3D team,',
+      'Hi Beej3D team,',
       `Name: ${name}`,
       `Project type: ${service}`,
       `Estimated quantity: ${qty}`,
@@ -363,7 +362,7 @@ function initQuoteForm() {
       waLink.href = `https://wa.me/${BEEJ3D_CONFIG.whatsappNumber}?text=${encodeURIComponent(body)}`;
     }
     if (emailLink) {
-      const subject = `Beej 3D Enquiry — ${serviceSelect?.value || 'Custom Creation'}`;
+      const subject = `Beej3D Enquiry — ${serviceSelect?.value || 'Custom Creation'}`;
       emailLink.href = `mailto:${BEEJ3D_CONFIG.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     }
   };

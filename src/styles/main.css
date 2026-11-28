@@ -1,7 +1,7 @@
 :root {
   color-scheme: light dark;
 
-  /* Raw theme palette tokens aligned with Beej 3D seed emblem + wordmark */
+  /* Raw theme palette tokens aligned with Beej3D seed emblem + wordmark */
   --bg-base-light: #f4f7f9;
   --bg-base-dark: #070d11;
   --bg-raised-light: #ffffff;
@@ -297,7 +297,29 @@ a:hover {
 .brand-wordmark {
   display: inline-flex;
   align-items: baseline;
-  gap: 0.28em;
+  gap: 0;
+}
+
+.card-destination {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  border-radius: var(--radius-md);
+}
+
+.card-destination .card {
+  transition: border-color 180ms ease, transform 180ms ease, background-color 180ms ease;
+}
+
+.card-destination:hover .card,
+.card-destination:focus-visible .card {
+  border-color: var(--brand-lime);
+  background-color: var(--bg-elevated);
+  transform: translateY(-2px);
+}
+
+.card-destination:hover .destination-cta {
+  color: var(--brand-lime);
 }
 
 .brand-3 {
@@ -720,7 +742,66 @@ p:last-child {
   border-color: var(--brand-teal);
 }
 
+.card--media {
+  overflow: hidden;
+  background:
+    radial-gradient(28rem 11rem at 50% 0%, color-mix(in oklab, var(--brand-teal) 12%, transparent), transparent 72%),
+    var(--bg-raised);
+}
+
+.card-media-fade {
+  display: block;
+  inline-size: calc(100% + (var(--space-5) * 2));
+  max-inline-size: none;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: center 45%;
+  margin: calc(var(--space-5) * -1) calc(var(--space-5) * -1) calc(var(--space-2) * -1);
+  -webkit-mask-image: linear-gradient(to bottom, #000000 42%, rgba(0, 0, 0, 0.72) 72%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000000 42%, rgba(0, 0, 0, 0.72) 72%, transparent 100%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .card-media-fade {
+    transition: transform 280ms ease;
+  }
+  .card--media:hover .card-media-fade {
+    transform: scale(1.03);
+  }
+}
+
+.card-content {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.service-bullets {
+  margin: 0;
+  padding-inline-start: 1.15rem;
+  display: grid;
+  gap: 0.32rem;
+  color: var(--text-secondary);
+  font-size: 0.94rem;
+}
+
+.service-bullets li::marker {
+  color: var(--brand-lime);
+}
+
+.service-note {
+  margin: 0;
+  padding: var(--space-3);
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+  border-inline-start: 3px solid var(--brand-teal);
+  font-size: 0.87rem;
+  color: var(--text-muted);
+}
+
 .card-tag {
+  position: relative;
+  z-index: 1;
   align-self: flex-start;
   font-size: 0.78rem;
   font-weight: 700;
@@ -977,6 +1058,23 @@ p:last-child {
   place-items: center;
   padding: var(--space-4);
   text-align: center;
+}
+
+.ig-post-visual--photo {
+  aspect-ratio: 16 / 10;
+  padding: 0;
+  border-block-end: 0;
+  display: block;
+}
+
+.ig-post-photo {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: center 45%;
+  -webkit-mask-image: linear-gradient(to bottom, #000000 50%, rgba(0, 0, 0, 0.72) 78%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000000 50%, rgba(0, 0, 0, 0.72) 78%, transparent 100%);
 }
 
 .ig-post-visual svg {
