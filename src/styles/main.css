@@ -143,10 +143,12 @@
     width: 12px;
     height: 12px;
   }
+
   ::-webkit-scrollbar-thumb {
     background: var(--border-control);
     border-radius: 6px;
   }
+
   ::-webkit-scrollbar-track {
     background: var(--bg-subtle);
   }
@@ -273,7 +275,7 @@ a:hover {
   min-block-size: 4.5rem;
 }
 
-.header-inner > * {
+.header-inner>* {
   flex-shrink: 0;
   white-space: nowrap;
 }
@@ -384,10 +386,11 @@ a:hover {
   padding: var(--space-3);
   position: fixed;
   inset: auto;
+  /* Fallback: drop from top, right-aligned with 1rem from edge */
   inset-block-start: 4.75rem;
-  inset-block-start: anchor(--menu-button bottom);
-  inset-inline: 1rem;
-  margin-inline-start: auto;
+  inset-inline-end: 1rem;
+  /* When CSS Anchor Positioning is supported, attach to button bottom */
+  inset-block-start: anchor(--menu-button bottom, 4.75rem);
   inline-size: min(100%, 20rem);
   max-inline-size: calc(100dvw - 2rem);
   block-size: fit-content;
@@ -583,7 +586,10 @@ a:hover {
   border-radius: var(--radius-pill);
 }
 
-h1, h2, h3, h4 {
+h1,
+h2,
+h3,
+h4 {
   margin-block-start: 0;
   color: var(--text-primary);
   letter-spacing: -0.02em;
@@ -752,6 +758,7 @@ p:last-child {
   .card-media-fade {
     transition: transform 280ms ease;
   }
+
   .card--media:hover .card-media-fade {
     transform: scale(1.03);
   }
@@ -1201,7 +1208,7 @@ dialog.ig-dialog::backdrop {
   transition: transform 200ms ease;
 }
 
-.accordion details[open] > summary::before {
+.accordion details[open]>summary::before {
   transform: rotate(45deg);
 }
 
@@ -1219,9 +1226,11 @@ dialog.ig-dialog::backdrop {
     overflow: clip;
     contain: layout;
   }
+
   .accordion details:not([open])::details-content {
     block-size: 0;
   }
+
   @media (prefers-reduced-motion: no-preference) {
     .accordion details::details-content {
       transition: block-size, content-visibility, display;
@@ -1293,6 +1302,7 @@ dialog.ig-dialog::backdrop {
 }
 
 @media (pointer: coarse) {
+
   .field input,
   .field select {
     min-block-size: 52px;
@@ -1312,7 +1322,7 @@ dialog.ig-dialog::backdrop {
   background-color: var(--error-bg);
 }
 
-.field :is(:user-invalid, .user-invalid-fallback) + .error-msg {
+.field :is(:user-invalid, .user-invalid-fallback)+.error-msg {
   display: flex;
   align-items: center;
   gap: 0.35rem;
@@ -1341,11 +1351,9 @@ dialog.ig-dialog::backdrop {
 
 /* ================= CTA Band & Footer ================= */
 .cta-band {
-  background: linear-gradient(
-    135deg,
-    color-mix(in oklab, var(--brand-teal) 14%, var(--bg-raised)),
-    color-mix(in oklab, var(--brand-lime) 10%, var(--bg-raised))
-  );
+  background: linear-gradient(135deg,
+      color-mix(in oklab, var(--brand-teal) 14%, var(--bg-raised)),
+      color-mix(in oklab, var(--brand-lime) 10%, var(--bg-raised)));
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
   padding: clamp(2rem, 5vw, 3.25rem);
@@ -1420,6 +1428,7 @@ dialog.ig-dialog::backdrop {
 }
 
 @media (max-width: 760px) {
+
   .ig-widget,
   .hero-panel {
     min-inline-size: 0;
@@ -1494,23 +1503,24 @@ dialog.ig-dialog::backdrop {
     }
   }
 
-  [data-mobile-carousel] > * {
+  [data-mobile-carousel]>* {
     flex: 0 0 100%;
     scroll-snap-align: center;
     min-inline-size: 0;
   }
 
   /* Continuous CSS order parking at both ends (active when >= 3 unhidden slides) */
-  [data-mobile-carousel][data-carousel-loop="order"] > :first-child {
+  [data-mobile-carousel][data-carousel-loop="order"]> :first-child {
     order: clamp(0, var(--current) - (var(--children-count, sibling-count()) - 3), 1);
   }
 
-  [data-mobile-carousel][data-carousel-loop="order"] > :last-child {
+  [data-mobile-carousel][data-carousel-loop="order"]> :last-child {
     order: calc(-1 * clamp(0, 2 - var(--current), 1));
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   *,
   *::before,
   *::after {
@@ -1524,6 +1534,7 @@ dialog.ig-dialog::backdrop {
     background-color: Canvas;
     color: CanvasText;
   }
+
   .card,
   .hero-panel,
   .ig-widget,
@@ -1533,18 +1544,22 @@ dialog.ig-dialog::backdrop {
     background-color: Canvas;
     border: 2px solid ButtonBorder;
   }
+
   .btn--primary {
     background-color: Highlight;
     color: HighlightText;
     border: 2px solid ButtonBorder;
   }
+
   .carousel-marker[aria-current="true"] {
     background-color: Highlight;
     outline: 2px solid HighlightText;
   }
+
   .site-menu a[aria-current="page"] {
     border-block-end: 3px solid Highlight;
   }
+
   :focus-visible {
     outline: 3px solid Highlight;
   }
