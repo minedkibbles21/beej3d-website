@@ -147,73 +147,163 @@ function initCopyEmail() {
 }
 
 /* ================= Instagram Widget & Modal Preview ================= */
+
+/**
+ * Builds one live post card element from an API response item.
+ * Mirrors the HTML structure of the static concept cards in gallery.html.
+ */
+function buildLivePostCard(post) {
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'ig-post';
+  btn.dataset.igPost = '';
+  btn.dataset.igLive = 'true';
+  // Caption: first line is usually the "title", rest is description
+  const lines = (post.caption || '').split('\n').filter(Boolean);
+  const title = lines[0]?.slice(0, 80) || 'Beej3D Creation';
+  const desc = lines.slice(1).join(' ').slice(0, 220) || 'View this creation on Instagram.';
+  const dateStr = post.timestamp
+    ? new Date(post.timestamp).toLocaleDateString('en-IN', { year: 'numeric', month: 'short' })
+    : '';
+
+  btn.dataset.igTitle = title;
+  btn.dataset.igDesc = desc;
+  btn.dataset.igCategoryLabel = 'Beej3D';
+  btn.dataset.igPermalink = post.permalink || '';
+
+  btn.innerHTML = `
+    <div class="ig-post-visual ig-post-visual--photo">
+      <img
+        class="ig-post-photo"
+        src="${post.mediaUrl}"
+        alt="${title.replace(/"/g, '&quot;')}"
+        loading="lazy"
+        crossorigin="anonymous"
+      />
+    </div>
+    <div class="ig-post-body">
+      <span class="ig-post-cat">${dateStr}</span>
+      <span class="ig-post-title">${title}</span>
+      <p class="ig-post-caption">${desc.slice(0, 100)}${desc.length > 100 ? '…' : ''}</p>
+    </div>
+  `;
+  return btn;
+}
+
 function initInstagramWidget() {
-  // Sync future Instagram URL across widget links when set in BEEJ3D_CONFIG
+  // Sync Instagram URL across all widget follow-links
   document.querySelectorAll('[data-instagram-action]').forEach((el) => {
-    if (BEEJ3D_CONFIG.instagramUrl) {
-      if (el.tagName === 'A') {
-        el.href = BEEJ3D_CONFIG.instagramUrl;
-        el.target = '_blank';
-        el.rel = 'noopener noreferrer';
-      }
-    } else if (el.tagName === 'BUTTON') {
-      el.addEventListener('click', () => {
-        const notice = el.closest('[data-ig-widget]')?.querySelector('[data-ig-status-note]');
-        if (notice) {
-          notice.hidden = false;
-          announce(notice.textContent.trim());
-        }
-      });
+    if (BEEJ3D_CONFIG.instagramUrl && el.tagName === 'A') {
+      el.href = BEEJ3D_CONFIG.instagramUrl;
+      el.target = '_blank';
+      el.rel = 'noopener noreferrer';
     }
   });
 
-  // Filter chips per widget instance
-  document.querySelectorAll('[data-ig-widget]').forEach((widget) => {
+  // Wire dialog close button
+  const dialog = document.getElementById('ig-preview-dialog');
+  const closeBtn = dialog?.querySelector('[data-ig-modal-close]');
+  closeBtn?.addEventListener('click', () => dialog.close());
+
+  // Wire filter chips (works for both static and live cards)
+  const wireFilters = (widget) => {
     const chips = widget.querySelectorAll('[data-ig-filter]');
-    const posts = widget.querySelectorAll('[data-ig-post]');
+    const getPosts = () => widget.querySelectorAll('[data-ig-post]');
     chips.forEach((chip) => {
       chip.addEventListener('click', () => {
         const cat = chip.dataset.igFilter;
         chips.forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
         let visibleCount = 0;
-        posts.forEach((post) => {
-          const match = cat === 'all' || post.dataset.igCategory === cat;
+        getPosts().forEach((post) => {
+          // Live posts have no category tag — always show them
+          const postCat = post.dataset.igCategory;
+          const match = cat === 'all' || !postCat || postCat === cat;
           post.hidden = !match;
           if (match) visibleCount += 1;
         });
         widget.querySelector('[data-mobile-carousel]')?._carouselRefresh?.();
-        announce(`Showing ${visibleCount} Instagram concept ${visibleCount === 1 ? 'post' : 'posts'}`);
+        announce(`Showing ${visibleCount} ${visibleCount === 1 ? 'post' : 'posts'}`);
       });
     });
-  });
+  };
 
-  // Native <dialog> detail preview on clicking an Instagram grid post
-  const dialog = document.getElementById('ig-preview-dialog');
-  if (!dialog) return;
-
-  const titleEl = dialog.querySelector('[data-ig-modal-title]');
-  const catEl = dialog.querySelector('[data-ig-modal-cat]');
-  const descEl = dialog.querySelector('[data-ig-modal-desc]');
-  const enquiryLink = dialog.querySelector('[data-ig-modal-enquiry]');
-  const closeBtn = dialog.querySelector('[data-ig-modal-close]');
-
-  document.querySelectorAll('[data-ig-post]').forEach((post) => {
+  // Wire post-click → open dialog
+  const wirePostClick = (post) => {
     post.addEventListener('click', () => {
-      const title = post.dataset.igTitle || 'Custom Creation Preview';
+      if (!dialog) return;
+      const title = post.dataset.igTitle || 'Beej3D Creation';
       const cat = post.dataset.igCategoryLabel || 'Beej3D';
       const desc = post.dataset.igDesc || '';
+      const permalink = post.dataset.igPermalink || '';
+
+      const titleEl = dialog.querySelector('[data-ig-modal-title]');
+      const catEl = dialog.querySelector('[data-ig-modal-cat]');
+      const descEl = dialog.querySelector('[data-ig-modal-desc]');
+      const enquiryLink = dialog.querySelector('[data-ig-modal-enquiry]');
+
       if (titleEl) titleEl.textContent = title;
       if (catEl) catEl.textContent = cat;
       if (descEl) descEl.textContent = desc;
       if (enquiryLink) {
-        const params = new URLSearchParams({ topic: title });
-        enquiryLink.href = `contact.html?${params.toString()}#enquire`;
+        // For live posts, link directly to Instagram post; fallback to enquiry form
+        if (permalink) {
+          enquiryLink.href = permalink;
+          enquiryLink.target = '_blank';
+          enquiryLink.rel = 'noopener noreferrer';
+          enquiryLink.textContent = 'View on Instagram ↗';
+        } else {
+          const params = new URLSearchParams({ topic: title });
+          enquiryLink.href = `contact.html?${params.toString()}#enquire`;
+          enquiryLink.target = '';
+          enquiryLink.textContent = 'Send an Enquiry';
+        }
       }
       dialog.showModal();
     });
-  });
+  };
 
-  closeBtn?.addEventListener('click', () => dialog.close());
+  document.querySelectorAll('[data-ig-widget]').forEach((widget) => {
+    // Wire filters and existing static cards
+    wireFilters(widget);
+    widget.querySelectorAll('[data-ig-post]').forEach(wirePostClick);
+
+    // --- Fetch live posts from /api/instagram-feed ---
+    const grid = widget.querySelector('[data-mobile-carousel]');
+    if (!grid) return;
+
+    // Show a subtle loading state on the grid
+    grid.dataset.igLoading = 'true';
+
+    fetch('/api/instagram-feed')
+      .then((r) => {
+        if (!r.ok) throw new Error(`API ${r.status}`);
+        return r.json();
+      })
+      .then(({ posts }) => {
+        if (!posts?.length) return; // no posts yet — static cards stay
+
+        // Remove static concept placeholder cards (they have no data-ig-live)
+        grid.querySelectorAll('[data-ig-post]:not([data-ig-live])').forEach((el) => el.remove());
+
+        // Inject live cards
+        posts.forEach((post) => {
+          const card = buildLivePostCard(post);
+          wirePostClick(card);
+          grid.append(card);
+        });
+
+        // Refresh carousel dots to match new card count
+        grid._carouselRefresh?.();
+        announce(`Loaded ${posts.length} posts from @beej_3d`);
+      })
+      .catch((err) => {
+        // Non-fatal: static placeholder cards remain visible
+        console.warn('[ig-feed] Could not load live posts:', err.message);
+      })
+      .finally(() => {
+        delete grid.dataset.igLoading;
+      });
+  });
 }
 
 /* ================= Services FAQ Expand / Collapse All ================= */
