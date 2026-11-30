@@ -158,6 +158,7 @@ function buildLivePostCard(post) {
   btn.className = 'ig-post';
   btn.dataset.igPost = '';
   btn.dataset.igLive = 'true';
+
   // Caption: first line is usually the "title", rest is description
   const lines = (post.caption || '').split('\n').filter(Boolean);
   const title = lines[0]?.slice(0, 80) || 'Beej3D Creation';
@@ -169,24 +170,36 @@ function buildLivePostCard(post) {
   btn.dataset.igTitle = title;
   btn.dataset.igDesc = desc;
   btn.dataset.igCategoryLabel = 'Beej3D';
-  btn.dataset.igPermalink = post.permalink || '';
+  // Only allow genuine Instagram links
+  btn.dataset.igPermalink = /^https:\/\/(www\.)?instagram\.com\//.test(post.permalink || '')
+    ? post.permalink
+    : '';
 
-  btn.innerHTML = `
-    <div class="ig-post-visual ig-post-visual--photo">
-      <img
-        class="ig-post-photo"
-        src="${post.mediaUrl}"
-        alt="${title.replace(/"/g, '&quot;')}"
-        loading="lazy"
-        crossorigin="anonymous"
-      />
-    </div>
-    <div class="ig-post-body">
-      <span class="ig-post-cat">${dateStr}</span>
-      <span class="ig-post-title">${title}</span>
-      <p class="ig-post-caption">${desc.slice(0, 100)}${desc.length > 100 ? '…' : ''}</p>
-    </div>
-  `;
+  // Built with DOM APIs (not innerHTML) so captions can never inject markup.
+  const visual = document.createElement('div');
+  visual.className = 'ig-post-visual ig-post-visual--photo';
+  const img = document.createElement('img');
+  img.className = 'ig-post-photo';
+  img.src = post.mediaUrl;
+  img.alt = title;
+  img.loading = 'lazy';
+  img.referrerPolicy = 'no-referrer';
+  visual.append(img);
+
+  const body = document.createElement('div');
+  body.className = 'ig-post-body';
+  const cat = document.createElement('span');
+  cat.className = 'ig-post-cat';
+  cat.textContent = dateStr;
+  const titleEl = document.createElement('span');
+  titleEl.className = 'ig-post-title';
+  titleEl.textContent = title;
+  const caption = document.createElement('p');
+  caption.className = 'ig-post-caption';
+  caption.textContent = desc.length > 100 ? `${desc.slice(0, 100)}…` : desc;
+  body.append(cat, titleEl, caption);
+
+  btn.append(visual, body);
   return btn;
 }
 
