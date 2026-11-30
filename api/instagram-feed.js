@@ -1,86 +1,74 @@
 /**
  * Vercel Serverless Function — /api/instagram-feed
  *
- * Fetches the latest posts from the Beej3D Instagram account via the
- * Instagram Graph API (Unified Login / Instagram API with Instagram Login).
+ * Returns the latest posts from the Beej3D Instagram account
+ * (Instagram API with Instagram Login).
  *
- * Environment variables required (set in Vercel dashboard, never in code):
- *   INSTAGRAM_ACCESS_TOKEN  — Long-lived User Access Token (60-day, auto-refreshed here)
- *   INSTAGRAM_APP_ID        — Meta App ID  (1697021428723245)
- *   INSTAGRAM_APP_SECRET    — Meta App Secret
+ * Environment variable (set in Vercel dashboard, never in code):
+ *   INSTAGRAM_ACCESS_TOKEN — long-lived Instagram User access token
  *
- * Response shape (JSON):
- *   { posts: [ { id, mediaType, mediaUrl, thumbnailUrl, permalink, caption, timestamp } ] }
+ * Response: { posts: [ { id, mediaType, mediaUrl, thumbnailUrl, permalink, caption, timestamp } ] }
  *
- * Caching: Vercel CDN cache for 10 minutes (s-maxage=600) so the Instagram
- * API is not hammered on every page load.
+ * Cached at the Vercel CDN for 10 minutes so the Instagram API isn't hit on every page load.
  */
 
 const IG_API = 'https://graph.instagram.com/v22.0';
 const FIELDS = 'id,caption,media_type,media_url,thumbnail_url,permalink,timestamp';
-const POST_LIMIT = 12; // how many posts to return to the gallery
+const POST_LIMIT = 12;
 
 export default async function handler(req, res) {
-  // Only allow GET
   if (req.method !== 'GET') {
     return res.status(405).json({ error: 'Method Not Allowed' });
   }
 
   const token = process.env.INSTAGRAM_ACCESS_TOKEN;
-  const appId = process.env.INSTAGRAM_APP_ID;
-  const appSecret = process.env.INSTAGRAM_APP_SECRET;
-
   if (!token) {
     console.error('[ig-feed] INSTAGRAM_ACCESS_TOKEN env var not set');
     return res.status(500).json({ error: 'Instagram feed not configured.' });
   }
 
   try {
-    // --- Silently refresh the long-lived token if app credentials are present ---
-    // (Instagram long-lived tokens must be refreshed every 60 days while valid)
-    if (appId && appSecret) {
-      refreshTokenSilently(token, appId, appSecret).catch((err) => {
-        // Non-fatal: log and continue — existing token still works until expiry
-        console.warn('[ig-feed] Token refresh warning:', err.message);
-      });
-    }
-
-    // --- Fetch media list ---
     const mediaUrl = new URL(`${IG_API}/me/media`);
     mediaUrl.searchParams.set('fields', FIELDS);
     mediaUrl.searchParams.set('limit', String(POST_LIMIT));
     mediaUrl.searchParams.set('access_token', token);
 
-    const mediaRes = await fetch(mediaUrl.toString());
+    // Run the token refresh alongside the media request and AWAIT it, because
+    // serverless functions can be frozen once the response is sent, which would
+    // cut off an un-awaited background request.
+    const [mediaRes] = await Promise.all([
+      fetch(mediaUrl.toString()),
+      refreshToken(token),
+    ]);
+
     if (!mediaRes.ok) {
       const err = await mediaRes.json().catch(() => ({}));
-      console.error('[ig-feed] Instagram API error:', err);
-      return res.status(502).json({ error: 'Could not fetch Instagram posts.', detail: err });
+      // Log details server-side only; don't expose them to visitors.
+      console.error('[ig-feed] Instagram API error:', JSON.stringify(err));
+      return res.status(502).json({ error: 'Could not fetch Instagram posts.' });
     }
 
-    const data = await mediaRes.json();
-    const items = (data.data || []);
+    const { data = [] } = await mediaRes.json();
 
-    // Normalise into a clean, frontend-friendly shape
-    const posts = items
-      .filter((item) => item.media_type === 'IMAGE' || item.media_type === 'CAROUSEL_ALBUM')
-      .map((item) => ({
-        id: item.id,
-        mediaType: item.media_type,
-        // CAROUSEL_ALBUM returns media_url for the cover image
-        mediaUrl: item.media_url || item.thumbnail_url || null,
-        thumbnailUrl: item.thumbnail_url || item.media_url || null,
-        permalink: item.permalink,
-        caption: (item.caption || '').slice(0, 220), // trim very long captions
-        timestamp: item.timestamp,
-      }))
-      .filter((p) => p.mediaUrl); // drop any item without a usable image
+    const posts = data
+      .filter((i) => ['IMAGE', 'CAROUSEL_ALBUM', 'VIDEO'].includes(i.media_type))
+      .map((i) => {
+        // For videos/reels, media_url is the video file, so use the thumbnail as the image.
+        const image = i.media_type === 'VIDEO' ? i.thumbnail_url : i.media_url || i.thumbnail_url;
+        return {
+          id: i.id,
+          mediaType: i.media_type,
+          mediaUrl: image || null,
+          thumbnailUrl: i.thumbnail_url || image || null,
+          permalink: i.permalink,
+          caption: (i.caption || '').slice(0, 220),
+          timestamp: i.timestamp,
+        };
+      })
+      .filter((p) => p.mediaUrl);
 
-    // Cache at the CDN edge for 10 minutes; stale-while-revalidate for 1 hour
     res.setHeader('Cache-Control', 's-maxage=600, stale-while-revalidate=3600');
-    res.setHeader('Content-Type', 'application/json');
     return res.status(200).json({ posts });
-
   } catch (err) {
     console.error('[ig-feed] Unexpected error:', err);
     return res.status(500).json({ error: 'Internal server error.' });
@@ -88,24 +76,25 @@ export default async function handler(req, res) {
 }
 
 /**
- * Refresh a long-lived token (no-op if the token is fresh).
- * Instagram tokens can only be refreshed when they are at least 24h old.
- * We fire-and-forget this on every request — it only hits the API when needed.
+ * Extends the long-lived token's 60-day life. Needs only the token (no app id/secret).
+ * Fails harmlessly if the token is under 24h old. Never throws.
  */
-async function refreshTokenSilently(currentToken, appId, appSecret) {
-  const refreshUrl = new URL(`${IG_API}/refresh_access_token`);
-  refreshUrl.searchParams.set('grant_type', 'ig_refresh_token');
-  refreshUrl.searchParams.set('access_token', currentToken);
-
-  const r = await fetch(refreshUrl.toString());
-  if (!r.ok) {
-    const body = await r.json().catch(() => ({}));
-    throw new Error(body?.error?.message || `HTTP ${r.status}`);
-  }
-  // The refreshed token is the same value as long as the account is still authorised.
-  // If Meta returns a new token value, log it so it can be updated in Vercel env vars.
-  const body = await r.json();
-  if (body.access_token && body.access_token !== currentToken) {
-    console.info('[ig-feed] Token value changed — update INSTAGRAM_ACCESS_TOKEN in Vercel env vars.');
+async function refreshToken(token) {
+  try {
+    const url = new URL(`${IG_API}/refresh_access_token`);
+    url.searchParams.set('grant_type', 'ig_refresh_token');
+    url.searchParams.set('access_token', token);
+    const r = await fetch(url.toString());
+    if (!r.ok) {
+      const body = await r.json().catch(() => ({}));
+      console.warn('[ig-feed] Token refresh skipped:', body?.error?.message || `HTTP ${r.status}`);
+      return;
+    }
+    const body = await r.json();
+    if (body.access_token && body.access_token !== token) {
+      console.info('[ig-feed] Token value changed. Update INSTAGRAM_ACCESS_TOKEN in Vercel.');
+    }
+  } catch (err) {
+    console.warn('[ig-feed] Token refresh error:', err.message);
   }
 }
