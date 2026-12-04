@@ -153,11 +153,10 @@ function initCopyEmail() {
  * Mirrors the HTML structure of the static concept cards in gallery.html.
  */
 function buildLivePostCard(post) {
-  const btn = document.createElement('button');
-  btn.type = 'button';
-  btn.className = 'ig-post';
-  btn.dataset.igPost = '';
-  btn.dataset.igLive = 'true';
+  const article = document.createElement('article');
+  article.className = 'ig-post';
+  article.dataset.igPost = '';
+  article.dataset.igLive = 'true';
 
   // Caption: first line is usually the "title", rest is description
   const lines = (post.caption || '').split('\n').filter(Boolean);
@@ -165,23 +164,25 @@ function buildLivePostCard(post) {
   const desc = lines.slice(1).join(' ').slice(0, 220) || 'View this creation on Instagram.';
   const dateStr = post.timestamp
     ? new Date(post.timestamp).toLocaleDateString('en-IN', { year: 'numeric', month: 'short' })
-    : '';
+    : 'Instagram';
 
-  btn.dataset.igTitle = title;
-  btn.dataset.igDesc = desc;
-  btn.dataset.igCategoryLabel = 'Beej3D';
+  article.dataset.igTitle = title;
+  article.dataset.igDesc = desc;
+  article.dataset.igCategoryLabel = 'Beej3D';
   // Only allow genuine Instagram links
-  btn.dataset.igPermalink = /^https:\/\/(www\.)?instagram\.com\//.test(post.permalink || '')
+  article.dataset.igPermalink = /^https:\/\/(www\.)?instagram\.com\//.test(post.permalink || '')
     ? post.permalink
     : '';
 
   // Built with DOM APIs (not innerHTML) so captions can never inject markup.
   const visual = document.createElement('div');
-  visual.className = 'ig-post-visual ig-post-visual--photo';
+  visual.className = 'ig-post-visual';
   const img = document.createElement('img');
   img.className = 'ig-post-photo';
   img.src = post.mediaUrl;
   img.alt = title;
+  img.width = 464;
+  img.height = 290;
   img.loading = 'lazy';
   img.referrerPolicy = 'no-referrer';
   visual.append(img);
@@ -191,16 +192,20 @@ function buildLivePostCard(post) {
   const cat = document.createElement('span');
   cat.className = 'ig-post-cat';
   cat.textContent = dateStr;
-  const titleEl = document.createElement('span');
-  titleEl.className = 'ig-post-title';
-  titleEl.textContent = title;
+  const heading = document.createElement('h3');
+  heading.className = 'ig-post-title';
+  const trigger = document.createElement('button');
+  trigger.type = 'button';
+  trigger.className = 'ig-post-trigger';
+  trigger.textContent = title;
+  heading.append(trigger);
   const caption = document.createElement('p');
   caption.className = 'ig-post-caption';
   caption.textContent = desc.length > 100 ? `${desc.slice(0, 100)}…` : desc;
-  body.append(cat, titleEl, caption);
+  body.append(cat, heading, caption);
 
-  btn.append(visual, body);
-  return btn;
+  article.append(visual, body);
+  return article;
 }
 
 function initInstagramWidget() {
@@ -263,12 +268,12 @@ function initInstagramWidget() {
           enquiryLink.href = permalink;
           enquiryLink.target = '_blank';
           enquiryLink.rel = 'noopener noreferrer';
-          enquiryLink.textContent = 'View on Instagram ↗';
+          enquiryLink.textContent = 'View on Instagram';
         } else {
           const params = new URLSearchParams({ topic: title });
           enquiryLink.href = `contact.html?${params.toString()}#enquire`;
           enquiryLink.target = '';
-          enquiryLink.textContent = 'Send an Enquiry';
+          enquiryLink.textContent = 'Send an enquiry';
         }
       }
       dialog.showModal();

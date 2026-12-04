@@ -12,42 +12,41 @@
         }
       } catch {}
     </script>
-    <title>Beej3D | Imagine It. Customise It. Create It.</title>
+    <title>Beej3D | Custom 3D Objects Built From Your Idea</title>
     <meta
       name="description"
-      content="Beej3D turns your ideas into personalised gifts, miniatures, everyday accessories, custom décor, corporate gifting, and prototypes through 3D printing."
+      content="Beej3D turns your ideas into personalised gifts, miniatures, drone parts, everyday accessories, corporate batches, and prototypes through 3D printing."
     />
     <link rel="icon" type="image/png" href="./src/assets/favicon.png" />
+    <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
+    <link href="https://api.fontshare.com/v2/css?f[]=clash-grotesk@600&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="./src/styles/main.css" />
     <script type="module" src="./src/js/main.js"></script>
   </head>
   <body>
-    <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+    <a href="#main-content" class="skip-link visually-hidden">Skip to content</a>
 
     <header class="site-header">
       <div class="container header-inner">
         <a class="site-logo" href="./index.html" aria-label="Beej3D Home">
-          <img src="./src/assets/beej3d-mark.png" alt="" width="38" height="38" />
+          <img src="./src/assets/beej3d-mark.png" alt="" width="34" height="34" />
           <span class="brand-wordmark">Beej<span class="brand-3">3</span><span class="brand-d">D</span></span>
         </a>
 
         <div class="header-controls">
           <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false">
             <span class="theme-opt theme-opt--to-light">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                 <circle cx="12" cy="12" r="4" />
                 <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
               </svg>
               <span>Light</span>
             </span>
             <span class="theme-opt theme-opt--to-dark">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                 <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z" />
               </svg>
               <span>Dark</span>
@@ -76,7 +75,7 @@
               <li><a href="./services.html">Services</a></li>
               <li><a href="./gallery.html">Gallery</a></li>
               <li><a href="./contact.html">Contact</a></li>
-              <li><a href="./contact.html#enquire" class="nav-cta">Start Your Project</a></li>
+              <li><a href="./contact.html#enquire" class="nav-cta">Start a project</a></li>
             </ul>
           </nav>
         </div>
@@ -84,226 +83,216 @@
     </header>
 
     <main id="main-content" tabindex="-1">
-      <section class="hero">
-        <div class="container hero-grid">
-          <div>
-            <span class="eyebrow">Beej3D • Imagine It. Customise It. Create It.</span>
-            <h1>Turning ideas into personalised creations through 3D printing.</h1>
+      <section class="hero-stage">
+        <div class="container hero-stage-grid">
+          <div class="hero-copy">
+            <h1>Custom 3D objects, built from your idea.</h1>
             <p class="lead">
-              From one-off thoughtful gifts, miniatures, and everyday organisers to corporate gifting and bulk batches—we
-              help individuals, creators, and teams bring original concepts to life.
+              Personalised gifts, miniatures, drone parts, and corporate batches printed to order.
             </p>
             <div class="btn-row">
-              <a class="btn btn--primary" href="./contact.html#enquire">Start Your Project</a>
-              <a class="btn btn--secondary" href="./services.html">Explore What We Create</a>
+              <a class="btn btn--primary" href="./contact.html#enquire">Start a project</a>
+              <a class="btn btn--quiet" href="./services.html">Explore services</a>
+            </div>
+            <div class="hero-meta-bar">
+              <span>Sketch, photo, or CAD file</span>
+              <a
+                href="https://wa.me/916364959555"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="WhatsApp +91 63649 59555 (opens in new tab)"
+              >
+                WhatsApp +91 63649 59555
+              </a>
             </div>
           </div>
 
-          <aside class="hero-panel" aria-label="Beej3D at a glance">
-            <div class="hero-emblem-row">
-              <img src="./src/assets/beej3d-mark.png" alt="Beej3D layered seed emblem" width="72" height="72" />
-              <div>
-                <h2 style="font-size: 1.35rem; margin-block-end: 0.2rem;">Beej3D</h2>
-                <p style="font-size: 0.94rem; margin: 0;">Creative 3D-printing &amp; customisation studio</p>
-              </div>
-            </div>
-            <p>
-              Every creation starts with your idea. Share a rough sketch, reference photo, name, or concept—we explore
-              how to turn it into something tangible and distinctly yours.
-            </p>
-            <ul class="pill-list">
-              <li class="pill pill--accent">Personalised Gifts</li>
-              <li class="pill">Miniatures &amp; Décor</li>
-              <li class="pill">Everyday Accessories</li>
-              <li class="pill">Corporate &amp; Bulk Orders</li>
+          <div class="hero-visual">
+            <figure class="studio-plate">
+              <img
+                src="./src/assets/service-corporate.webp"
+                alt="Matte black corporate gift box with the Beej3D emblem beside a 3D-printed geometric star trophy"
+                width="928"
+                height="518"
+                fetchpriority="high"
+              />
+            </figure>
+            <ul class="hero-spec-strip" aria-label="Production capabilities">
+              <li>
+                <span class="hero-spec-label">Single custom pieces</span>
+                <span class="hero-spec-note">Gifts, keepsakes, and miniature models</span>
+              </li>
+              <li>
+                <span class="hero-spec-label">Functional hardware</span>
+                <span class="hero-spec-note">Drone frames, brackets, and workshop parts</span>
+              </li>
+              <li>
+                <span class="hero-spec-label">Branded bulk batches</span>
+                <span class="hero-spec-note">Team merchandise and event awards</span>
+              </li>
             </ul>
-            <div class="btn-row">
-              <a class="btn btn--teal" href="https://wa.me/916364959555" target="_blank" rel="noopener noreferrer">
-                Chat on WhatsApp (opens in new tab)
-              </a>
-            </div>
-          </aside>
+          </div>
         </div>
       </section>
 
       <section class="section">
         <div class="container">
-          <div class="section-header">
-            <span class="eyebrow">What We Create</span>
-            <h2>From custom gifts to functional engineering parts</h2>
-            <p>
-              Explore our six 3D printing service areas—built around your sketch, idea, brand, or dimensions.
-            </p>
+          <div class="section-head">
+            <h2>Custom gifts to functional parts</h2>
+            <p>Six production areas built around your sketch, dimensions, or brand brief.</p>
           </div>
 
-          <div class="card-grid" data-mobile-carousel="Custom 3D printing services">
-            <article class="card card--media">
-              <img
-                class="card-media-fade"
-                src="./src/assets/service-drone.webp"
-                alt="3D-printed drone frame and UAV components"
-                width="464"
-                height="250"
-                loading="lazy"
-              />
-              <span class="card-tag">01 • Drone Parts</span>
-              <h3>Drone Parts &amp; UAV Components</h3>
-              <p>
-                Custom frames, camera mounts, landing-gear parts, propeller guards, brackets, and enclosures tailored
-                for makers and teams.
-              </p>
-              <footer>
-                <a href="./services.html#drone-parts">
-                  Explore drone parts<span class="visually-hidden"> at Beej3D</span>
-                </a>
-              </footer>
+          <div class="bento-grid" data-mobile-carousel="Custom 3D printing services">
+            <article class="bento-tile bento-tile--lead">
+              <div class="bento-copy">
+                <h3>Corporate &amp; Bulk Orders</h3>
+                <p>
+                  Branded keychains, custom team awards, employee welcome boxes, and event batches matched to your
+                  brand colours and delivery schedule.
+                </p>
+              </div>
+              <div class="bento-foot">
+                <span class="bento-meta">Teams and events</span>
+                <a class="inline-link bento-action" href="./services.html#corporate-bulk">Explore bulk orders</a>
+              </div>
             </article>
 
-            <article class="card card--media">
-              <img
-                class="card-media-fade"
-                src="./src/assets/service-custom-goodies.webp"
-                alt="Personalised 3D-printed figurines, keychain, planter, and model car"
-                width="461"
-                height="250"
-                loading="lazy"
-              />
-              <span class="card-tag">02 • Customisable Goods</span>
-              <h3>Customised Goodies &amp; Personalised Products</h3>
-              <p>
-                Name keychains, desk keepsakes, miniature collectibles, phone stands, and thoughtful custom gifts made to
-                order.
-              </p>
-              <footer>
-                <a href="./services.html#custom-goodies">
-                  Explore custom goods<span class="visually-hidden"> at Beej3D</span>
-                </a>
-              </footer>
+            <article class="bento-tile bento-tile--side">
+              <figure class="bento-frame">
+                <img
+                  src="./src/assets/service-drone.webp"
+                  alt="3D-printed drone frame and UAV components"
+                  width="464"
+                  height="250"
+                  loading="lazy"
+                />
+              </figure>
+              <div class="bento-copy">
+                <h3>Drone Parts &amp; UAV Components</h3>
+                <p>Custom frames, camera mounts, landing gear, and propeller guards.</p>
+              </div>
+              <div class="bento-foot">
+                <span class="bento-meta">Hardware and mounts</span>
+                <a class="inline-link bento-action" href="./services.html#drone-parts">View drone parts</a>
+              </div>
             </article>
 
-            <article class="card card--media">
-              <img
-                class="card-media-fade"
-                src="./src/assets/service-jewellery.webp"
-                alt="Geometric 3D-printed lattice bracelet, diamond pendant, and ring"
-                width="463"
-                height="250"
-                loading="lazy"
-              />
-              <span class="card-tag">03 • Jewellery</span>
-              <h3>3D-Printed Jewellery</h3>
-              <p>
-                Lightweight, contemporary rings, bracelets, statement earrings, and geometric pendants customised with
-                artistic motifs.
-              </p>
-              <footer>
-                <a href="./services.html#jewellery">
-                  Explore jewellery<span class="visually-hidden"> at Beej3D</span>
-                </a>
-              </footer>
+            <article class="bento-tile bento-tile--third">
+              <figure class="bento-frame">
+                <img
+                  src="./src/assets/service-custom-goodies.webp"
+                  alt="Personalised 3D-printed figurines, keychain, planter, and model car"
+                  width="461"
+                  height="250"
+                  loading="lazy"
+                />
+              </figure>
+              <div class="bento-copy">
+                <h3>Customised Goodies &amp; Gifts</h3>
+                <p>Name keychains, keepsakes, phone stands, and gifts shaped to order.</p>
+              </div>
+              <div class="bento-foot">
+                <span class="bento-meta">Personalised objects</span>
+                <a class="inline-link bento-action" href="./services.html#custom-goodies">View custom goods</a>
+              </div>
             </article>
 
-            <article class="card card--media">
-              <img
-                class="card-media-fade"
-                src="./src/assets/service-industrial.webp"
-                alt="Precision 3D-printed gears, impeller, and mounting bracket"
-                width="464"
-                height="232"
-                loading="lazy"
-              />
-              <span class="card-tag">04 • Industrial Parts</span>
-              <h3>Industrial &amp; Functional Parts</h3>
-              <p>
-                Brackets, housings, gears, mounting fixtures, and functional prototypes built for workshops, repairs, and
-                development.
-              </p>
-              <footer>
-                <a href="./services.html#industrial-parts">
-                  Explore industrial parts<span class="visually-hidden"> at Beej3D</span>
-                </a>
-              </footer>
+            <article class="bento-tile bento-tile--third">
+              <figure class="bento-frame">
+                <img
+                  src="./src/assets/service-jewellery.webp"
+                  alt="Geometric 3D-printed lattice bracelet, diamond pendant, and ring"
+                  width="463"
+                  height="250"
+                  loading="lazy"
+                />
+              </figure>
+              <div class="bento-copy">
+                <h3>3D-Printed Jewellery</h3>
+                <p>Lightweight bracelets, rings, earrings, and geometric pendants in custom hues.</p>
+              </div>
+              <div class="bento-foot">
+                <span class="bento-meta">Wearable geometry</span>
+                <a class="inline-link bento-action" href="./services.html#jewellery">View jewellery</a>
+              </div>
             </article>
 
-            <article class="card card--media">
-              <img
-                class="card-media-fade"
-                src="./src/assets/service-models-decor.webp"
-                alt="Low-poly cat model, purple lattice vase, phone stand, and geometric planter"
-                width="461"
-                height="234"
-                loading="lazy"
-              />
-              <span class="card-tag">05 • Models &amp; Décor</span>
-              <h3>Creative Models, Miniatures &amp; Décor</h3>
-              <p>
-                Architectural scale models, sculpted vases, display collectibles, and custom desk or home décor pieces.
-              </p>
-              <footer>
-                <a href="./services.html#models-decor">
-                  Explore models &amp; décor<span class="visually-hidden"> at Beej3D</span>
-                </a>
-              </footer>
+            <article class="bento-tile bento-tile--third">
+              <figure class="bento-frame">
+                <img
+                  src="./src/assets/service-models-decor.webp"
+                  alt="Low-poly cat model, purple lattice vase, phone stand, and geometric planter"
+                  width="461"
+                  height="234"
+                  loading="lazy"
+                />
+              </figure>
+              <div class="bento-copy">
+                <h3>Models, Miniatures &amp; Décor</h3>
+                <p>Scale architectural models, sculpted vases, figurines, and studio desk pieces.</p>
+              </div>
+              <div class="bento-foot">
+                <span class="bento-meta">Display work</span>
+                <a class="inline-link bento-action" href="./services.html#models-decor">View models</a>
+              </div>
             </article>
 
-            <article class="card card--media">
-              <img
-                class="card-media-fade"
-                src="./src/assets/service-corporate.webp"
-                alt="Matte black corporate gift box featuring the Beej3D emblem and geometric star trophy"
-                width="928"
-                height="518"
-                loading="lazy"
-              />
-              <span class="card-tag">06 • Corporate Orders</span>
-              <h3>Corporate &amp; Bulk Orders</h3>
-              <p>
-                Branded keychains, awards, employee welcome gifts, and event merchandise batches tailored around your
-                brand and budget.
-              </p>
-              <footer>
-                <a href="./services.html#corporate-bulk">
-                  Explore corporate orders<span class="visually-hidden"> at Beej3D</span>
-                </a>
-              </footer>
+            <article class="bento-tile bento-tile--wide">
+              <figure class="bento-frame">
+                <img
+                  src="./src/assets/service-industrial.webp"
+                  alt="Precision 3D-printed gears, impeller, and mounting bracket"
+                  width="464"
+                  height="232"
+                  loading="lazy"
+                />
+              </figure>
+              <div class="bento-copy">
+                <h3>Industrial &amp; Functional Parts</h3>
+                <p>
+                  Brackets, enclosures, gears, and low-load workshop parts printed directly from measurements or CAD.
+                </p>
+                <div class="btn-row" style="margin-block-start: var(--space-xs);">
+                  <a class="inline-link bento-action" href="./services.html#industrial-parts">View functional parts</a>
+                </div>
+              </div>
             </article>
           </div>
         </div>
       </section>
 
-      <section class="section section--alt">
+      <section class="section section--well">
         <div class="container">
-          <div class="section-header">
-            <span class="eyebrow">How We Bring Your Idea to Life</span>
-            <h2>From first conversation to finished object</h2>
-            <p>A clear, collaborative 5-step process built around listening first and confirming feasibility honestly.</p>
+          <div class="section-head">
+            <h2>From first brief to finished object</h2>
+            <p>Five clear stages from concept to handover.</p>
           </div>
 
-          <ol class="steps-grid" data-mobile-carousel="How we bring your idea to life">
-            <li class="step-card">
-              <span class="step-num" aria-hidden="true">1</span>
+          <ol class="process-list">
+            <li class="process-row">
+              <span class="process-index" aria-hidden="true">01</span>
               <h3>Share your idea</h3>
-              <p>Tell us what you have in mind. A description, reference image, sketch, logo, or sample helps us begin.</p>
+              <p>Send a note, photo, sketch, logo, or target dimensions.</p>
             </li>
-            <li class="step-card">
-              <span class="step-num" aria-hidden="true">2</span>
+            <li class="process-row">
+              <span class="process-index" aria-hidden="true">02</span>
               <h3>Explore the design</h3>
-              <p>We discuss the purpose, dimensions, look, and customisation details to turn it into a printable concept.</p>
+              <p>We align on purpose, scale, texture, and personal details.</p>
             </li>
-            <li class="step-card">
-              <span class="step-num" aria-hidden="true">3</span>
+            <li class="process-row">
+              <span class="process-index" aria-hidden="true">03</span>
               <h3>Review feasibility</h3>
-              <p>We align on finish expectations, level of detail, quantity, estimated cost, and realistic timeline.</p>
+              <p>Confirm finish expectations, batch size, quote, and delivery timeline.</p>
             </li>
-            <li class="step-card">
-              <span class="step-num" aria-hidden="true">4</span>
+            <li class="process-row">
+              <span class="process-index" aria-hidden="true">04</span>
               <h3>Print and create</h3>
-              <p>Once agreed, we coordinate design preparation and printing through our support network.</p>
+              <p>We prepare print files and coordinate production with our makers.</p>
             </li>
-            <li class="step-card">
-              <span class="step-num" aria-hidden="true">5</span>
-              <h3>Quality check &amp; handover</h3>
-              <p>Finished pieces are carefully checked against your requirements and arranged for handover.</p>
+            <li class="process-row">
+              <span class="process-index" aria-hidden="true">05</span>
+              <h3>Quality check and handover</h3>
+              <p>Finished prints are inspected closely and prepared for handover.</p>
             </li>
           </ol>
         </div>
@@ -311,41 +300,37 @@
 
       <section class="section">
         <div class="container">
-          <div class="section-header">
-            <span class="eyebrow">Why Beej3D?</span>
+          <div class="section-head section-head--stack">
             <h2>Personalised creation without store-shelf limits</h2>
           </div>
-          <div class="card-grid" data-mobile-carousel="Why choose Beej3D">
-            <article class="card">
+          <div class="principles-grid">
+            <article class="principle-item">
               <h3>Ideas welcome</h3>
-              <p>Open to exploring diverse concepts—from simple personalised namesakes to bespoke custom pieces.</p>
+              <p>From named keepsakes to bespoke custom hardware.</p>
             </article>
-            <article class="card">
-              <h3>Made around your needs</h3>
-              <p>We focus on the purpose, look, and details of each project rather than pushing generic off-the-shelf items.</p>
+            <article class="principle-item">
+              <h3>Built around your brief</h3>
+              <p>Focused on exact fit, use, and finish over shelf stock.</p>
             </article>
-            <article class="card">
-              <h3>Flexible &amp; collaborative</h3>
-              <p>Whether one special gift or a coordinated event batch, we work closely with our creative network to deliver.</p>
+            <article class="principle-item">
+              <h3>Flexible batch sizes</h3>
+              <p>Single personal gifts or coordinated corporate batches.</p>
             </article>
           </div>
         </div>
       </section>
 
-      <section class="section section--alt">
-        <div class="container">
-          <div class="cta-band">
-            <div>
-              <span class="eyebrow">Have an Idea? Let's Create It.</span>
-              <h2 style="margin-block-end: 0.4rem;">Ready to turn your idea into something real?</h2>
-              <p style="margin: 0;">
-                Whether it is one personalised gift or a larger batch for your organisation, let's explore it together.
-              </p>
-            </div>
-            <div class="btn-row">
-              <a class="btn btn--primary" href="./contact.html#enquire">Start Your Project</a>
-              <a class="btn btn--secondary" href="mailto:support@beej3d.com">Email support@beej3d.com</a>
-            </div>
+      <section class="section--close">
+        <div class="container close-band">
+          <div>
+            <h2>Send your sketch or CAD brief to print</h2>
+            <p>
+              Tell us whether you need one personalised gift or a branded batch for your team.
+            </p>
+          </div>
+          <div class="close-actions">
+            <a class="btn btn--primary" href="./contact.html#enquire">Start a project</a>
+            <a class="btn btn--quiet" href="mailto:support@beej3d.com">Email support@beej3d.com</a>
           </div>
         </div>
       </section>
@@ -355,12 +340,12 @@
       <div class="container">
         <div class="footer-grid">
           <div class="footer-col">
-            <a class="site-logo" href="./index.html" style="min-block-size: auto; margin-block-end: 0.75rem;">
+            <a class="site-logo" href="./index.html" style="min-block-size: auto;">
               <img src="./src/assets/beej3d-mark.png" alt="" width="32" height="32" />
               <span class="brand-wordmark">Beej<span class="brand-3">3</span><span class="brand-d">D</span></span>
             </a>
-            <p style="font-size: 0.94rem;">
-              IMAGINE IT. CUSTOMISE IT. CREATE IT. Turning ideas into personalised creations through 3D printing.
+            <p class="footer-brand-note">
+              Imagine it. Customise it. Create it. Turning ideas into personalised objects through 3D printing.
             </p>
           </div>
 
@@ -376,12 +361,12 @@
           </div>
 
           <div class="footer-col">
-            <h3>What We Create</h3>
+            <h3>Capabilities</h3>
             <ul class="footer-links">
-              <li><a href="./services.html#offerings">Personalised Goodies &amp; Gifts</a></li>
-              <li><a href="./services.html#offerings">Miniatures &amp; Display Pieces</a></li>
+              <li><a href="./services.html#offerings">Personalised Goodies</a></li>
+              <li><a href="./services.html#offerings">Miniatures &amp; Display</a></li>
               <li><a href="./services.html#offerings">Everyday Accessories</a></li>
-              <li><a href="./services.html#corporate-bulk">Corporate Gifting &amp; Bulk Orders</a></li>
+              <li><a href="./services.html#corporate-bulk">Corporate &amp; Bulk</a></li>
             </ul>
           </div>
 
@@ -390,13 +375,23 @@
             <ul class="footer-links">
               <li><a href="mailto:support@beej3d.com">support@beej3d.com</a></li>
               <li>
-                <a href="https://wa.me/916364959555" target="_blank" rel="noopener noreferrer">
-                  WhatsApp: +91 63649 59555 (opens in new tab)
+                <a
+                  href="https://wa.me/916364959555"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="WhatsApp +91 63649 59555 (opens in new tab)"
+                >
+                  WhatsApp +91 63649 59555
                 </a>
               </li>
               <li>
-                <a href="https://www.instagram.com/beej_3d?gwpx=MTFiazdnamZxcnprag==" target="_blank" rel="noopener noreferrer">
-                  Instagram: @beej_3d (opens in new tab)
+                <a
+                  href="https://www.instagram.com/beej_3d?gwpx=MTFiazdnamZxcnprag=="
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Instagram @beej_3d (opens in new tab)"
+                >
+                  Instagram @beej_3d
                 </a>
               </li>
             </ul>
@@ -404,7 +399,7 @@
         </div>
 
         <div class="footer-bottom">
-          <span>Beej3D • IMAGINE IT. CUSTOMISE IT. CREATE IT.</span>
+          <span>Beej3D custom 3D printing studio</span>
           <span>Website copyright &copy; 2026 minedkibbles21</span>
         </div>
       </div>

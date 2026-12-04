@@ -1,0 +1,29 @@
+[
+ {
+  "mode": "redesign",
+  "depth": "full",
+  "scope": "site",
+  "theme": "brand",
+  "axes": "dark/grotesk-sans/chromatic-cyan",
+  "shape": "Bento Grid",
+  "hero": "Stage (index), Banner (services, gallery, about, contact)",
+  "nav": "edge-aligned",
+  "footer": "mast",
+  "imagery": "studio-assets",
+  "photos": [],
+  "entry": "index.html",
+  "fingerprint": "Leading|Asymmetric spans|Hairline|Solid+Quiet|Cropped|None",
+  "sections": [
+   "Hero",
+   "Bento",
+   "Rows",
+   "Principles",
+   "Close",
+   "Footer"
+  ],
+  "signature": "asymmetric 12-column studio bento with real unmasked print photography",
+  "waived": [],
+  "prompt": "Custom 3D printing studio marketing site preserving dark-slate teal/lime brand palette",
+  "date": "2026-12-04"
+ }
+]

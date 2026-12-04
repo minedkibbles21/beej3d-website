@@ -15,39 +15,38 @@
     <title>Services | Beej3D</title>
     <meta
       name="description"
-      content="Explore what Beej3D creates: personalised gifts, miniatures, everyday accessories, custom décor, concepts, corporate gifting, and bulk orders."
+      content="Explore what Beej3D creates: drone parts, personalised gifts, jewellery, industrial parts, models, and corporate bulk orders."
     />
     <link rel="icon" type="image/png" href="./src/assets/favicon.png" />
+    <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
+    <link href="https://api.fontshare.com/v2/css?f[]=clash-grotesk@600&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="./src/styles/main.css" />
     <script type="module" src="./src/js/main.js"></script>
   </head>
   <body>
-    <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+    <a href="#main-content" class="skip-link visually-hidden">Skip to content</a>
 
     <header class="site-header">
       <div class="container header-inner">
         <a class="site-logo" href="./index.html" aria-label="Beej3D Home">
-          <img src="./src/assets/beej3d-mark.png" alt="" width="38" height="38" />
+          <img src="./src/assets/beej3d-mark.png" alt="" width="34" height="34" />
           <span class="brand-wordmark">Beej<span class="brand-3">3</span><span class="brand-d">D</span></span>
         </a>
 
         <div class="header-controls">
           <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false">
             <span class="theme-opt theme-opt--to-light">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                 <circle cx="12" cy="12" r="4" />
                 <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
               </svg>
               <span>Light</span>
             </span>
             <span class="theme-opt theme-opt--to-dark">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                 <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z" />
               </svg>
               <span>Dark</span>
@@ -76,7 +75,7 @@
               <li><a href="./services.html" aria-current="page">Services</a></li>
               <li><a href="./gallery.html">Gallery</a></li>
               <li><a href="./contact.html">Contact</a></li>
-              <li><a href="./contact.html#enquire" class="nav-cta">Start Your Project</a></li>
+              <li><a href="./contact.html#enquire" class="nav-cta">Start a project</a></li>
             </ul>
           </nav>
         </div>
@@ -84,280 +83,259 @@
     </header>
 
     <main id="main-content" tabindex="-1">
-      <section class="hero">
-        <div class="container">
-          <span class="eyebrow">Our Services • Beej3D</span>
-          <h1>You Imagine It. We Create It.</h1>
+      <section class="hero-banner">
+        <div class="container hero-banner-inner">
+          <h1>Custom 3D prints built to your brief.</h1>
           <p class="lead">
-            From functional engineering components to personalised everyday products, Beej3D turns ideas into
-            thoughtfully designed 3D-printed creations.
+            From drone brackets to personalised gifts, shaped to your dimensions.
           </p>
+          <ul class="jump-index" aria-label="Service categories">
+            <li><a href="#drone-parts">Drone parts</a></li>
+            <li><a href="#custom-goodies">Custom goodies</a></li>
+            <li><a href="#jewellery">Jewellery</a></li>
+            <li><a href="#industrial-parts">Industrial parts</a></li>
+            <li><a href="#models-decor">Models &amp; décor</a></li>
+            <li><a href="#corporate-bulk">Corporate &amp; bulk</a></li>
+          </ul>
         </div>
       </section>
 
       <section class="section" id="offerings">
         <div class="container">
-          <div class="section-header">
-            <span class="eyebrow">Made Around Your Ideas</span>
-            <h2>Explore our six custom 3D printing services</h2>
-            <p>
-              Customisation is at the heart of what we do. Whether you need a practical component, a one-of-a-kind gift,
-              jewellery, a prototype, or a branded bulk order, we help shape your idea into a physical product.
-            </p>
+          <div class="section-head">
+            <h2>Six custom 3D printing services</h2>
+            <p>Select any category to start a pre-filled enquiry.</p>
           </div>
 
-          <div class="card-grid" data-mobile-carousel="Custom 3D printing services">
-            <article class="card card--media" id="drone-parts">
-              <img
-                class="card-media-fade"
-                src="./src/assets/service-drone.webp"
-                alt="3D-printed drone frame, landing legs, and UAV parts"
-                width="464"
-                height="250"
-                loading="lazy"
-              />
-              <span class="card-tag">01 • Drone Parts</span>
-              <h3>Drone Parts &amp; UAV Components</h3>
-              <div class="card-content">
-                <p>
-                  Purpose-built components for drone enthusiasts, makers, and development teams—created around your
-                  design and requirements.
-                </p>
-                <ul class="service-bullets">
-                  <li>Custom drone frames and body components</li>
-                  <li>Camera, battery, and sensor mounts</li>
-                  <li>Propeller guards, brackets, and enclosures</li>
-                  <li>Replacement parts and one-off design adaptations</li>
+          <div class="service-rows">
+            <article class="service-item" id="drone-parts">
+              <figure class="service-plate">
+                <img
+                  src="./src/assets/service-drone.webp"
+                  alt="3D-printed drone frame, landing legs, and UAV parts"
+                  width="464"
+                  height="250"
+                />
+              </figure>
+              <div class="service-detail">
+                <h3>Drone Parts &amp; UAV Components</h3>
+                <p>Lightweight components built for drone makers and flight teams.</p>
+                <ul class="spec-list">
+                  <li>Custom frames &amp; shells</li>
+                  <li>Camera &amp; sensor mounts</li>
+                  <li>Propeller guards &amp; brackets</li>
+                  <li>One-off replacements</li>
                 </ul>
                 <p class="service-note">
-                  <strong>Customisation note:</strong> Designed around your dimensions and fit. Flight-critical parts
-                  require appropriate engineering validation and testing before use.
+                  Built to your dimensions. Flight-critical parts need engineering checks.
                 </p>
+                <div class="btn-row">
+                  <a class="btn btn--quiet btn--compact" href="./contact.html?service=Drone+Parts+%26+UAV+Components#enquire">
+                    Enquire on drone parts
+                  </a>
+                </div>
               </div>
-              <footer>
-                <a class="btn btn--teal" href="./contact.html?service=Drone+Parts+%26+UAV+Components#enquire">
-                  Enquire About Drone Parts
-                </a>
-              </footer>
             </article>
 
-            <article class="card card--media" id="custom-goodies">
-              <img
-                class="card-media-fade"
-                src="./src/assets/service-custom-goodies.webp"
-                alt="Personalised 3D-printed figurines, keychain, planter, and model car"
-                width="461"
-                height="250"
-                loading="lazy"
-              />
-              <span class="card-tag">02 • Customisable Goods</span>
-              <h3>Customised Goodies &amp; Personalised Products</h3>
-              <div class="card-content">
-                <p>
-                  Turn everyday objects and imaginative concepts into personalised creations that reflect your style,
-                  interests, name, brand, or idea.
-                </p>
-                <ul class="service-bullets">
-                  <li>Personalised keychains, name tags, and desk accessories</li>
-                  <li>Miniature cars, figurines, and collectibles</li>
-                  <li>Custom gifts, organisers, and phone stands</li>
-                  <li>Concept-based products made to order</li>
+            <article class="service-item" id="custom-goodies">
+              <figure class="service-plate">
+                <img
+                  src="./src/assets/service-custom-goodies.webp"
+                  alt="Personalised 3D-printed figurines, keychain, planter, and model car"
+                  width="461"
+                  height="250"
+                  loading="lazy"
+                />
+              </figure>
+              <div class="service-detail">
+                <h3>Customised Goodies &amp; Personalised Products</h3>
+                <p>Everyday items shaped around your name, sketch, or gift brief.</p>
+                <ul class="spec-list">
+                  <li>Keychains &amp; name tags</li>
+                  <li>Figurines &amp; model cars</li>
+                  <li>Desk organisers &amp; stands</li>
+                  <li>Bespoke occasion gifts</li>
                 </ul>
                 <p class="service-note">
-                  <strong>Customisation note:</strong> Have a reference picture, sketch, or just an idea? Share it with
-                  us and we will explore how to turn it into a printable design.
+                  Share a photo or rough sketch and we will check printable options.
                 </p>
+                <div class="btn-row">
+                  <a
+                    class="btn btn--quiet btn--compact"
+                    href="./contact.html?service=Customised+Goodies+%26+Personalised+Products#enquire"
+                  >
+                    Enquire on custom goods
+                  </a>
+                </div>
               </div>
-              <footer>
-                <a
-                  class="btn btn--teal"
-                  href="./contact.html?service=Customised+Goodies+%26+Personalised+Products#enquire"
-                >
-                  Enquire About Custom Goods
-                </a>
-              </footer>
             </article>
 
-            <article class="card card--media" id="jewellery">
-              <img
-                class="card-media-fade"
-                src="./src/assets/service-jewellery.webp"
-                alt="Geometric 3D-printed lattice bracelet, diamond pendant, and ring"
-                width="463"
-                height="250"
-                loading="lazy"
-              />
-              <span class="card-tag">03 • Jewellery</span>
-              <h3>3D-Printed Jewellery</h3>
-              <div class="card-content">
-                <p>
-                  Expressive, lightweight, contemporary jewellery concepts featuring distinctive geometric shapes,
-                  textures, and personalised motifs.
-                </p>
-                <ul class="service-bullets">
-                  <li>Statement earrings and pendants</li>
-                  <li>Rings, bracelets, and fashion accessories</li>
-                  <li>Geometric and artistic lattice designs</li>
-                  <li>Custom colours, sizes, and personalised motifs</li>
+            <article class="service-item" id="jewellery">
+              <figure class="service-plate">
+                <img
+                  src="./src/assets/service-jewellery.webp"
+                  alt="Geometric 3D-printed lattice bracelet, diamond pendant, and ring"
+                  width="463"
+                  height="250"
+                  loading="lazy"
+                />
+              </figure>
+              <div class="service-detail">
+                <h3>3D-Printed Jewellery</h3>
+                <p>Lightweight jewellery in geometric lattices and custom colours.</p>
+                <ul class="spec-list">
+                  <li>Earrings &amp; pendants</li>
+                  <li>Rings &amp; cuffs</li>
+                  <li>Geometric lattice work</li>
+                  <li>Custom colour &amp; sizing</li>
                 </ul>
                 <p class="service-note">
-                  <strong>Customisation note:</strong> Material and finish depend on the design. Printed jewellery is
-                  crafted as fashion accessory work; skin suitability should be checked before wear.
+                  Fashion accessories; verify material skin suitability before wear.
                 </p>
+                <div class="btn-row">
+                  <a class="btn btn--quiet btn--compact" href="./contact.html?service=3D-Printed+Jewellery#enquire">
+                    Enquire on jewellery
+                  </a>
+                </div>
               </div>
-              <footer>
-                <a class="btn btn--teal" href="./contact.html?service=3D-Printed+Jewellery#enquire">
-                  Enquire About Jewellery
-                </a>
-              </footer>
             </article>
 
-            <article class="card card--media" id="industrial-parts">
-              <img
-                class="card-media-fade"
-                src="./src/assets/service-industrial.webp"
-                alt="Precision 3D-printed gears, turbine impeller, and mounting bracket"
-                width="464"
-                height="232"
-                loading="lazy"
-              />
-              <span class="card-tag">04 • Industrial Parts</span>
-              <h3>Industrial &amp; Functional Parts</h3>
-              <div class="card-content">
-                <p>
-                  Support product development, repair, and practical problem-solving with prototypes, housings,
-                  fixtures, and selected low-load parts.
-                </p>
-                <ul class="service-bullets">
-                  <li>Brackets, clips, covers, and enclosures</li>
-                  <li>Gears, knobs, and mounting fixtures</li>
-                  <li>Product housings and functional prototypes</li>
-                  <li>Custom-fit parts based on measurements or CAD</li>
+            <article class="service-item" id="industrial-parts">
+              <figure class="service-plate">
+                <img
+                  src="./src/assets/service-industrial.webp"
+                  alt="Precision 3D-printed gears, turbine impeller, and mounting bracket"
+                  width="464"
+                  height="232"
+                  loading="lazy"
+                />
+              </figure>
+              <div class="service-detail">
+                <h3>Industrial &amp; Functional Parts</h3>
+                <p>Housings, brackets, and low-load workshop parts from measurements or CAD.</p>
+                <ul class="spec-list">
+                  <li>Brackets &amp; enclosures</li>
+                  <li>Gears, knobs &amp; fixtures</li>
+                  <li>Functional prototypes</li>
+                  <li>Replacement parts</li>
                 </ul>
                 <p class="service-note">
-                  <strong>Customisation note:</strong> Produced to the agreed design and use. High-load, heat-exposed,
-                  or regulated applications require professional engineering review.
+                  High-load or thermal parts require professional engineering sign-off.
                 </p>
+                <div class="btn-row">
+                  <a
+                    class="btn btn--quiet btn--compact"
+                    href="./contact.html?service=Industrial+%26+Functional+Parts#enquire"
+                  >
+                    Enquire on functional parts
+                  </a>
+                </div>
               </div>
-              <footer>
-                <a class="btn btn--teal" href="./contact.html?service=Industrial+%26+Functional+Parts#enquire">
-                  Enquire About Functional Parts
-                </a>
-              </footer>
             </article>
 
-            <article class="card card--media" id="models-decor">
-              <img
-                class="card-media-fade"
-                src="./src/assets/service-models-decor.webp"
-                alt="Low-poly cat sculpture, lattice vase, phone stand, and geometric planter"
-                width="461"
-                height="234"
-                loading="lazy"
-              />
-              <span class="card-tag">05 • Models &amp; Décor</span>
-              <h3>Creative Models, Miniatures &amp; Décor</h3>
-              <div class="card-content">
-                <p>
-                  Give ideas a physical form with custom miniatures, decorative sculptures, and creative pieces for
-                  hobbyists, designers, students, and collectors.
-                </p>
-                <ul class="service-bullets">
-                  <li>Architectural and scale models</li>
-                  <li>Miniature buildings, vehicles, and display pieces</li>
-                  <li>Decorative vases, sculptures, and desk décor</li>
-                  <li>Custom models, props, and concept pieces</li>
+            <article class="service-item" id="models-decor">
+              <figure class="service-plate">
+                <img
+                  src="./src/assets/service-models-decor.webp"
+                  alt="Low-poly cat sculpture, lattice vase, phone stand, and geometric planter"
+                  width="461"
+                  height="234"
+                  loading="lazy"
+                />
+              </figure>
+              <div class="service-detail">
+                <h3>Creative Models, Miniatures &amp; Décor</h3>
+                <p>Architectural scale models, sculpted planters, and studio display pieces.</p>
+                <ul class="spec-list">
+                  <li>Architectural scale models</li>
+                  <li>Miniature vehicles &amp; scenes</li>
+                  <li>Sculpted vases &amp; décor</li>
+                  <li>Custom props &amp; collectibles</li>
                 </ul>
                 <p class="service-note">
-                  <strong>Customisation note:</strong> We discuss scale, detail, colour, and finish so the final piece
-                  matches your intended display or project.
+                  Scale, layer detail, colour, and finish are aligned before printing.
                 </p>
+                <div class="btn-row">
+                  <a
+                    class="btn btn--quiet btn--compact"
+                    href="./contact.html?service=Creative+Models%2C+Miniatures+%26+Decor#enquire"
+                  >
+                    Enquire on models
+                  </a>
+                </div>
               </div>
-              <footer>
-                <a class="btn btn--teal" href="./contact.html?service=Creative+Models%2C+Miniatures+%26+Decor#enquire">
-                  Enquire About Models &amp; Décor
-                </a>
-              </footer>
             </article>
 
-            <article class="card card--media" id="corporate-bulk">
-              <img
-                class="card-media-fade"
-                src="./src/assets/service-corporate.webp"
-                alt="Custom corporate gift box and star award trophy"
-                width="463"
-                height="232"
-                loading="lazy"
-              />
-              <span class="card-tag">06 • Corporate Orders</span>
-              <h3>Corporate &amp; Bulk Orders</h3>
-              <div class="card-content">
-                <p>
-                  Make your brand memorable with customised 3D-printed merchandise, employee gifts, and event batches for
-                  teams, companies, and institutions.
-                </p>
-                <ul class="service-bullets">
-                  <li>Branded keychains and promotional merchandise</li>
-                  <li>Employee gifts and event giveaways</li>
-                  <li>Custom awards, desk pieces, and display products</li>
-                  <li>Bulk batches with consistent designs</li>
+            <article class="service-item service-item--featured" id="corporate-bulk">
+              <figure class="service-plate">
+                <img
+                  src="./src/assets/service-corporate.webp"
+                  alt="Custom corporate gift box and star award trophy"
+                  width="928"
+                  height="518"
+                  loading="lazy"
+                />
+              </figure>
+              <div class="service-detail">
+                <h3>Corporate &amp; Bulk Orders</h3>
+                <p>Branded merchandise, team awards, and consistent event batches.</p>
+                <ul class="spec-list">
+                  <li>Branded merch &amp; keychains</li>
+                  <li>Employee gift packs</li>
+                  <li>Custom event trophies</li>
+                  <li>Repeatable bulk batches</li>
                 </ul>
                 <p class="service-note">
-                  <strong>Customisation note:</strong> Share your logo, quantity, preferred colours, and timeline so we
-                  can prepare a clear production plan and quote.
+                  Share your logo, quantity, colours, and deadline for a production plan.
                 </p>
+                <div class="btn-row">
+                  <a class="btn btn--primary" href="./contact.html?service=Corporate+%26+Bulk+Orders#enquire">
+                    Discuss bulk order
+                  </a>
+                </div>
               </div>
-              <footer>
-                <a class="btn btn--primary" href="./contact.html?service=Corporate+%26+Bulk+Orders#enquire">
-                  Discuss Corporate / Bulk Order
-                </a>
-              </footer>
             </article>
           </div>
         </div>
       </section>
 
-      <section class="section section--alt">
+      <section class="section section--well">
         <div class="container">
-          <div class="section-header">
-            <span class="eyebrow">How It Works</span>
-            <h2>Have an idea? Let's make it.</h2>
-            <p>
-              Not sure which category fits best? That is completely fine. Beej3D is built around custom requests—share a
-              sketch, photo, measurements, existing file, or simple description.
-            </p>
+          <div class="section-head">
+            <h2>From sketch or STL file to handover</h2>
+            <p>Share a sketch, photo, CAD file, or brief description.</p>
           </div>
 
-          <ol class="steps-grid" data-mobile-carousel="How our process works">
-            <li class="step-card">
-              <span class="step-num" aria-hidden="true">1</span>
-              <h3>Share your idea</h3>
-              <p>Send us your idea, reference picture, measurements, or requirements.</p>
+          <ol class="steps-inline" data-mobile-carousel="How our process works">
+            <li>
+              <span class="process-index" aria-hidden="true">01</span>
+              <h3>Share idea</h3>
+              <p>Send a note, photo, or size target.</p>
             </li>
-            <li class="step-card">
-              <span class="step-num" aria-hidden="true">2</span>
-              <h3>Review design &amp; options</h3>
-              <p>We discuss design, sizing, material choices, and overall feasibility.</p>
+            <li>
+              <span class="process-index" aria-hidden="true">02</span>
+              <h3>Review design</h3>
+              <p>Align on dimensions and materials.</p>
             </li>
-            <li class="step-card">
-              <span class="step-num" aria-hidden="true">3</span>
-              <h3>Confirm the quote</h3>
-              <p>We align on pricing, finish expectations, and production timeline.</p>
+            <li>
+              <span class="process-index" aria-hidden="true">03</span>
+              <h3>Confirm quote</h3>
+              <p>Approve pricing and timeline.</p>
             </li>
-            <li class="step-card">
-              <span class="step-num" aria-hidden="true">4</span>
-              <h3>Print &amp; handover</h3>
-              <p>Your approved design is 3D printed, checked, and prepared for handover.</p>
+            <li>
+              <span class="process-index" aria-hidden="true">04</span>
+              <h3>Print &amp; deliver</h3>
+              <p>Checked and handed over.</p>
             </li>
           </ol>
         </div>
       </section>
 
-      <section class="section" id="faq-accordion" aria-labelledby="faq-heading">
+      <section class="section section--tight" id="faq-accordion" aria-labelledby="faq-heading">
         <div class="container">
-          <div class="accordion-header">
-            <h2 id="faq-heading">Frequently Asked Questions</h2>
-            <button type="button" class="btn btn--secondary" data-toggle-all aria-expanded="false">
+          <div class="accordion-head">
+            <h2 id="faq-heading">3D printing lead times and files</h2>
+            <button type="button" class="btn btn--quiet btn--compact" data-toggle-all aria-expanded="false">
               <span class="label-expand">Expand all</span>
               <span class="label-collapse">Collapse all</span>
             </button>
@@ -365,41 +343,32 @@
 
           <div class="accordion">
             <details>
-              <summary>Do I need a ready 3D model before reaching out?</summary>
+              <summary>Do I need a 3D model first?</summary>
               <div class="accordion-content">
-                <p>
-                  No. You can begin with a written description, rough sketch, reference photo, logo, or sample idea, and
-                  we will discuss how to turn it into a printable creation.
-                </p>
+                <p>No. A sketch, reference photo, logo, or brief note is enough.</p>
               </div>
             </details>
 
             <details>
-              <summary>Can I order just one personalised gift, or do you require bulk quantities?</summary>
+              <summary>Can I order one personalised gift?</summary>
               <div class="accordion-content">
-                <p>
-                  Both are welcome. We handle one-off personalised gifts and single concept pieces as well as larger
-                  corporate gifting and event batches.
-                </p>
+                <p>Yes. We print single custom gifts and corporate bulk runs.</p>
               </div>
             </details>
 
             <details>
               <summary>How are pricing and timelines confirmed?</summary>
               <div class="accordion-content">
-                <p>
-                  During feasibility review, we look at design detail, size, quantity, and finishing needs so we can give
-                  you a clear estimated cost and timeline before printing begins.
-                </p>
+                <p>We review detail, size, quantity, and finish before sharing a clear quote.</p>
               </div>
             </details>
 
             <details>
-              <summary>How do I get started on an idea?</summary>
+              <summary>How do I start a project?</summary>
               <div class="accordion-content">
                 <p>
-                  Send your idea via our <a href="./contact.html#enquire">Contact Us</a> enquiry builder, message us on
-                  WhatsApp (+91 63649 59555), or email <a href="mailto:support@beej3d.com">support@beej3d.com</a>.
+                  Use our <a class="inline-link" href="./contact.html#enquire">enquiry builder</a> or email
+                  <a class="inline-link" href="mailto:support@beej3d.com">support@beej3d.com</a>.
                 </p>
               </div>
             </details>
@@ -412,12 +381,12 @@
       <div class="container">
         <div class="footer-grid">
           <div class="footer-col">
-            <a class="site-logo" href="./index.html" style="min-block-size: auto; margin-block-end: 0.75rem;">
+            <a class="site-logo" href="./index.html" style="min-block-size: auto;">
               <img src="./src/assets/beej3d-mark.png" alt="" width="32" height="32" />
               <span class="brand-wordmark">Beej<span class="brand-3">3</span><span class="brand-d">D</span></span>
             </a>
-            <p style="font-size: 0.94rem;">
-              IMAGINE IT. CUSTOMISE IT. CREATE IT. Turning ideas into personalised creations through 3D printing.
+            <p class="footer-brand-note">
+              Imagine it. Customise it. Create it. Turning ideas into personalised objects through 3D printing.
             </p>
           </div>
 
@@ -433,12 +402,12 @@
           </div>
 
           <div class="footer-col">
-            <h3>What We Create</h3>
+            <h3>Capabilities</h3>
             <ul class="footer-links">
-              <li><a href="#offerings">Personalised Goodies &amp; Gifts</a></li>
-              <li><a href="#offerings">Miniatures &amp; Display Pieces</a></li>
+              <li><a href="#offerings">Personalised Goodies</a></li>
+              <li><a href="#offerings">Miniatures &amp; Display</a></li>
               <li><a href="#offerings">Everyday Accessories</a></li>
-              <li><a href="#corporate-bulk">Corporate Gifting &amp; Bulk Orders</a></li>
+              <li><a href="#corporate-bulk">Corporate &amp; Bulk</a></li>
             </ul>
           </div>
 
@@ -447,13 +416,23 @@
             <ul class="footer-links">
               <li><a href="mailto:support@beej3d.com">support@beej3d.com</a></li>
               <li>
-                <a href="https://wa.me/916364959555" target="_blank" rel="noopener noreferrer">
-                  WhatsApp: +91 63649 59555 (opens in new tab)
+                <a
+                  href="https://wa.me/916364959555"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="WhatsApp +91 63649 59555 (opens in new tab)"
+                >
+                  WhatsApp +91 63649 59555
                 </a>
               </li>
               <li>
-                <a href="https://www.instagram.com/beej_3d?gwpx=MTFiazdnamZxcnprag==" target="_blank" rel="noopener noreferrer">
-                  Instagram: @beej_3d (opens in new tab)
+                <a
+                  href="https://www.instagram.com/beej_3d?gwpx=MTFiazdnamZxcnprag=="
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Instagram @beej_3d (opens in new tab)"
+                >
+                  Instagram @beej_3d
                 </a>
               </li>
             </ul>
@@ -461,7 +440,7 @@
         </div>
 
         <div class="footer-bottom">
-          <span>Beej3D • IMAGINE IT. CUSTOMISE IT. CREATE IT.</span>
+          <span>Beej3D custom 3D printing studio</span>
           <span>Website copyright &copy; 2026 minedkibbles21</span>
         </div>
       </div>
